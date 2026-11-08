@@ -1277,18 +1277,24 @@
   var isVercelHost = location.hostname.indexOf("vercel.app") !== -1 || location.hostname.indexOf("xn--") !== -1 || location.hostname.indexOf("конспектики") !== -1;
   var PROXY = isVercelHost ? "/_supabase" : "";
 
+  function withApiKey(url) {
+    if (!CONFIG.SUPABASE_ANON_KEY) return url;
+    var sep = url.indexOf("?") === -1 ? "?" : "&";
+    return url + sep + "apikey=" + encodeURIComponent(CONFIG.SUPABASE_ANON_KEY);
+  }
+
   var API = {
     rest: function (path) {
-      if (PROXY) return PROXY + "/rest/" + path;
-      return CONFIG.SUPABASE_URL + "/rest/v1/" + path;
+      var base = PROXY ? PROXY + "/rest/" + path : CONFIG.SUPABASE_URL + "/rest/v1/" + path;
+      return withApiKey(base);
     },
     storage: function (path) {
       if (PROXY) return PROXY + "/storage/" + BUCKET + "/" + path;
       return CONFIG.SUPABASE_URL + "/storage/v1/object/public/" + BUCKET + "/" + path;
     },
     fn: function () {
-      if (PROXY) return PROXY + "/functions/" + (CONFIG.ADMIN_FUNCTION || "admin");
-      return CONFIG.SUPABASE_URL + "/functions/v1/" + (CONFIG.ADMIN_FUNCTION || "admin");
+      var base = PROXY ? PROXY + "/functions/" + (CONFIG.ADMIN_FUNCTION || "admin") : CONFIG.SUPABASE_URL + "/functions/v1/" + (CONFIG.ADMIN_FUNCTION || "admin");
+      return withApiKey(base);
     }
   };
 
