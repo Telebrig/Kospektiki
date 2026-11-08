@@ -1,5 +1,24 @@
-﻿{
+{
   "notes": [
+    {
+      "id": "6681039c-1547-4fdb-a720-46713f5f525f",
+      "date": "2026-11-08",
+      "topic": "",
+      "title": "Без темы",
+      "body": "",
+      "created_at": "2026-11-08T10:43:45.751Z",
+      "updated_at": "2026-11-08T10:43:45.751Z"
+    },
+    {
+      "id": "e45e99c4-1f1d-4f03-841f-bedca44006eb",
+      "date": "2026-11-08",
+      "topic": "",
+      "title": "Без темы",
+      "body": "",
+      "created_at": "2026-11-08T10:43:11.771Z",
+      "updated_at": "2026-11-08T10:43:11.771Z",
+      "photos": []
+    },
     {
       "id": "a296199b-7d52-4095-9aa4-75ac92afe477",
       "date": "2026-11-06",
@@ -7,7 +26,65 @@
       "title": "Строение клетки и конспекты",
       "body": "Фотографии конспектов по биологии",
       "created_at": "2026-11-07T09:58:47.812Z",
-      "updated_at": "2026-11-07T09:59:12.221Z"
+      "updated_at": "2026-11-07T09:59:12.221Z",
+      "photos": [
+        {
+          "id": "4e2f065f-145c-427c-8f0e-24e3c1e8defb",
+          "note_id": "a296199b-7d52-4095-9aa4-75ac92afe477",
+          "path": "photos/4e2f065f-145c-427c-8f0e-24e3c1e8defb.jpg",
+          "width": 2400,
+          "height": 1800,
+          "size": 377047
+        },
+        {
+          "id": "02c512f3-b403-437c-95d1-7b0cca9bed58",
+          "note_id": "a296199b-7d52-4095-9aa4-75ac92afe477",
+          "path": "photos/02c512f3-b403-437c-95d1-7b0cca9bed58.jpg",
+          "width": 2400,
+          "height": 1800,
+          "size": 394130
+        },
+        {
+          "id": "ec1c6ba5-97c3-40eb-9879-a2bf7a652b5e",
+          "note_id": "a296199b-7d52-4095-9aa4-75ac92afe477",
+          "path": "photos/ec1c6ba5-97c3-40eb-9879-a2bf7a652b5e.jpg",
+          "width": 2400,
+          "height": 1800,
+          "size": 416694
+        },
+        {
+          "id": "1097f16f-9093-4c43-ab39-4d54a29cf0b8",
+          "note_id": "a296199b-7d52-4095-9aa4-75ac92afe477",
+          "path": "photos/1097f16f-9093-4c43-ab39-4d54a29cf0b8.jpg",
+          "width": 2400,
+          "height": 1800,
+          "size": 321993
+        },
+        {
+          "id": "154a304c-178b-4229-80df-404e028de0c5",
+          "note_id": "a296199b-7d52-4095-9aa4-75ac92afe477",
+          "path": "photos/154a304c-178b-4229-80df-404e028de0c5.jpg",
+          "width": 2400,
+          "height": 1800,
+          "size": 574775
+        },
+        {
+          "id": "96f49131-022a-4e9d-a45a-80297b2fd947",
+          "note_id": "a296199b-7d52-4095-9aa4-75ac92afe477",
+          "path": "photos/96f49131-022a-4e9d-a45a-80297b2fd947.jpg",
+          "width": 2400,
+          "height": 1800,
+          "size": 378825
+        },
+        {
+          "id": "f89ea6d2-0579-4bc5-89fc-f29b02c08107",
+          "note_id": "a296199b-7d52-4095-9aa4-75ac92afe477",
+          "path": "photos/f89ea6d2-0579-4bc5-89fc-f29b02c08107.jpg",
+          "width": 2400,
+          "height": 1800,
+          "size": 377243
+        }
+      ]
     }
   ],
   "photos": [
