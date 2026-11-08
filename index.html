@@ -1,0 +1,2901 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d9488" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Биология" />
+<title>Биология — конспекты с фото</title>
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --surface: #ffffff;
+    --surface-2: #fbfdfc;
+    --field-focus-bg: #ffffff;
+    --ink: #14231f;
+    --muted: #6b7c76;
+    --line: #dfe5e1;
+    --accent: #0d9488;
+    --accent-dark: #0f766e;
+    --accent-soft: #ccfbf1;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(16,24,20,.06), 0 10px 30px rgba(16,24,20,.07);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    min-height: 100dvh;
+    line-height: 1.5;
+  }
+
+  button, input, textarea { font: inherit; color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  .app {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  header.top {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: calc(10px + env(safe-area-inset-top)) 0 10px;
+    background: linear-gradient(var(--bg) 74%, rgba(244,247,245,0));
+    backdrop-filter: blur(6px);
+  }
+
+  .brand { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+  .brand .leaf {
+    width: 38px; height: 38px; flex: 0 0 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #14b8a6, #0d9488);
+    display: grid; place-items: center;
+    color: #fff; font-size: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .brand h1 {
+    margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .brand small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .brand small .dot { color: var(--accent); }
+
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 11px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform .06s ease, background .15s ease, border-color .15s ease;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+
+  .btn:active { transform: scale(.975); }
+  .btn:disabled { opacity: .55; cursor: default; transform: none; }
+
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: var(--shadow); }
+  .btn.primary:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; }
+  .btn.soft { background: var(--accent-soft); border-color: #a7efe4; color: var(--accent-dark); }
+  .btn.icon { padding: 10px; min-width: 44px; }
+  .btn.danger { color: var(--danger); border-color: #f3d6d6; background: var(--danger-soft); }
+
+  .toolbar { display: flex; gap: 10px; margin-bottom: 16px; }
+
+  .filters { display: flex; gap: 8px; margin: -4px 0 16px; flex-wrap: wrap; }
+
+  .filters select {
+    flex: 1 1 auto;
+    min-width: 130px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    outline: none;
+    min-height: 44px;
+  }
+
+  .filters select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  .filters .btn { min-height: 44px; padding: 10px 12px; font-size: 13.5px; }
+
+  @media (max-width: 560px) {
+    .filters {
+      flex-wrap: wrap;
+      gap: 4px;
+      overflow-x: visible;
+    }
+    .filters select {
+      flex: 1 1 calc(50% - 4px);
+      min-width: 0;
+      padding: 6px 8px;
+      font-size: 12px;
+      min-height: 36px;
+    }
+    .filters .btn {
+      flex: 1 1 100%;
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+  }
+
+  .search { flex: 1; position: relative; min-width: 0; }
+
+  .search input {
+    width: 100%;
+    padding: 13px 14px 13px 42px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: border-color .15s ease, transform .08s ease;
+    display: flex; flex-direction: column;
+  }
+
+  .card:active { transform: scale(.99); }
+  .card:hover { border-color: #c3d4cd; }
+
+  .card .thumb {
+    aspect-ratio: 16 / 9;
+    background: #e8efec;
+    display: grid; place-items: center;
+    color: #9cb0aa; font-size: 30px;
+    overflow: hidden;
+  }
+
+  .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  .card .body { padding: 13px 14px 15px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+
+  .card .date {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--accent-dark); background: var(--accent-soft);
+    border-radius: 999px; padding: 4px 10px; align-self: flex-start;
+  }
+
+  .card h3 { margin: 0; font-size: 15.5px; line-height: 1.3; overflow-wrap: anywhere; }
+
+  .card .meta { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center; padding: 48px 20px;
+    color: var(--muted);
+    border: 1px dashed var(--line); border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .empty .big { font-size: 40px; margin-bottom: 8px; }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .sheet {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+
+  .editor-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .editor-head h2 { margin: 0; font-size: 18px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .field { margin-bottom: 14px; }
+
+  .field label {
+    display: block; font-size: 12.5px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px;
+  }
+
+  .field input[type="text"], .field input[type="date"], .field input[type="password"], .field textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface-2);
+    font-size: 15px;
+    outline: none;
+    resize: vertical;
+  }
+
+  .field input:focus, .field textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    /* Фон берём из темы, иначе в тёмном режиме светлый текст
+       оказывается на белом фоне и поле выглядит пустым. */
+    background: var(--field-focus-bg);
+    color: var(--ink);
+  }
+
+  /* Автозаполнение в Chrome/Edge рисует свой фон и цвет текста.
+     Без этого поле становится жёлтым или белым с невидимым текстом. */
+  .field input:-webkit-autofill,
+  .field input:-webkit-autofill:hover,
+  .field input:-webkit-autofill:focus,
+  .field textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+    -webkit-box-shadow: 0 0 0 1000px var(--surface-2) inset;
+    box-shadow: 0 0 0 1000px var(--surface-2) inset;
+    caret-color: var(--ink);
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  .field textarea { min-height: 120px; line-height: 1.6; }
+
+  /* Поля в режиме просмотра: не выглядят как поля ввода */
+  .field input.ro, .field textarea.ro {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+    box-shadow: none;
+    padding-left: 0;
+  }
+
+  .field input.ro:focus, .field textarea.ro:focus {
+    border-color: var(--line);
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .ro-hint {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .photo-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+
+  .photo-tile {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #eef3f1;
+    aspect-ratio: 1;
+  }
+
+  .photo-tile img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+
+  .photo-tile .overlay {
+    position: absolute; inset: auto 0 0 0;
+    display: flex; gap: 6px; padding: 6px;
+    background: linear-gradient(transparent, rgba(0,0,0,.62));
+  }
+
+  .photo-tile .mini {
+    flex: 1;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255,255,255,.92);
+    color: #14231f;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 6px;
+    cursor: pointer;
+    min-height: 34px;
+  }
+
+  .photo-tile .mini.del { flex: 0 0 40px; background: rgba(254,226,226,.95); color: #991b1b; }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .actions .grow { flex: 1; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 20px);
+    background: #14231f; color: #fff;
+    padding: 12px 18px; border-radius: 12px;
+    font-size: 14px; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 120;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.err { background: #7f1d1d; }
+
+  .spinner {
+    width: 15px; height: 15px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .status { font-size: 12.5px; color: var(--muted); margin-top: 14px; text-align: center; }
+
+  .modal {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(9, 16, 14, .82);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+  }
+  .modal.open { display: flex; }
+
+  .modal .panel {
+    background: var(--surface);
+    border-radius: 16px;
+    width: 100%; max-width: 520px;
+    max-height: calc(100dvh - 32px);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+
+  .modal .panel-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .modal .panel-head h3 { margin: 0; font-size: 15.5px; flex: 1; }
+  .modal .panel-body { padding: 16px; overflow: auto; }
+  .modal .panel-foot { padding: 14px 16px; border-top: 1px solid var(--line); display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .modal .preview {
+    width: 100%; border-radius: 12px; overflow: hidden;
+    background: #0b1512; display: grid; place-items: center;
+    margin-bottom: 12px;
+  }
+  .modal .preview img { max-height: 52dvh; width: auto; max-width: 100%; object-fit: contain; }
+
+  .progress { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .2s ease; }
+
+  /* ---------------------------------------------------- режим презентации */
+
+  .presenter {
+    position: fixed; inset: 0; z-index: 400;
+    background: #070b0a;
+    display: none;
+    flex-direction: column;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .presenter.open { display: flex; }
+
+  .presenter .stage {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .presenter .stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transform-origin: center center;
+    transition: transform .12s ease-out, opacity .18s ease;
+    will-change: transform, opacity;
+  }
+
+  .presenter .stage img.animating {
+    transition: transform .25s ease-out, opacity .18s ease;
+  }
+
+  .presenter .stage img.sliding-left { opacity: 0; transform: translateX(-40px); }
+  .presenter .stage img.sliding-right { opacity: 0; transform: translateX(40px); }
+
+  .presenter .topbar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex; align-items: center; gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+    background: linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,0));
+    z-index: 3;
+    transition: opacity .25s ease;
+  }
+
+  .presenter .topbar .title {
+    flex: 1;
+    min-width: 0;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .presenter .topbar .count {
+    color: rgba(255,255,255,.72);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .presenter .iconbtn {
+    width: 44px; height: 44px;
+    flex: 0 0 44px;
+    border: 0; border-radius: 12px;
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background .15s ease, transform .06s ease;
+  }
+
+  .presenter .iconbtn:active { transform: scale(.94); }
+  .presenter .iconbtn:hover { background: rgba(255,255,255,.24); }
+  .presenter .iconbtn.active { background: var(--accent); }
+
+  .presenter .nav { display: none !important; }
+
+  .presenter .nav:hover { background: rgba(255,255,255,.24); }
+  .presenter .nav[disabled] { opacity: .22; cursor: default; }
+  .presenter .nav.prev { left: 10px; }
+  .presenter .nav.next { right: 10px; }
+
+  .presenter .dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(0,0,0,.55);
+  }
+
+  .presenter .dots button {
+    width: 8px; height: 8px;
+    padding: 0;
+    border: 0; border-radius: 50%;
+    background: rgba(255,255,255,.3);
+    cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+  }
+
+  .presenter .dots button.current {
+    background: var(--accent);
+    transform: scale(1.5);
+  }
+
+  .presenter.hide-ui .topbar,
+  .presenter.hide-ui .nav,
+  .presenter.hide-ui .dots { opacity: 0; pointer-events: none; }
+
+  .presenter .hint-toast {
+    position: absolute;
+    left: 50%; bottom: 76px;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,.75);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+    z-index: 4;
+    white-space: nowrap;
+  }
+
+  .presenter .hint-toast.show { opacity: 1; }
+
+  @media (max-width: 700px) {
+    .presenter .nav { display: grid; }
+    .presenter .topbar .title { font-size: 13px; }
+    .presenter .iconbtn { width: 40px; height: 40px; flex-basis: 40px; font-size: 16px; }
+  }
+
+  @media (max-width: 400px) {
+    .presenter .topbar .count { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .app { padding: 0 12px calc(32px + env(safe-area-inset-bottom)); }
+    .grid { grid-template-columns: 1fr; }
+    .sheet { padding: 14px; }
+    .brand small { display: none; }
+    .brand .leaf { width: 32px; height: 32px; flex-basis: 32px; font-size: 17px; border-radius: 10px; }
+    .brand h1 { font-size: 15px; }
+    header.top { gap: 6px; padding-bottom: 8px; }
+    .btn { padding: 7px 10px; font-size: 13px; min-height: 36px; border-radius: 9px; }
+    .btn.icon { min-width: 36px; padding: 7px; }
+    .photo-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); }
+    .photo-actions .btn { flex: 1; }
+    .actions .btn { flex: 1; }
+    .photo-tile .mini { font-size: 11.5px; }
+  }
+
+  @media (max-width: 480px) {
+    .brand h1 { font-size: 16px; }
+    header.top .btn { padding: 6px 12px; font-size: 13px; min-height: 34px; border-radius: 9px; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1715;
+      --surface: #17211e;
+      --surface-2: #131d1a;
+      --field-focus-bg: #1b2724;
+      --ink: #e8efec;
+      --muted: #93a5a0;
+      --line: #26332f;
+      --accent: #14b8a6;
+      --accent-dark: #5eead4;
+      --accent-soft: #12403a;
+      --danger: #fca5a5;
+      --danger-soft: #2a1616;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    }
+    .card .thumb { background-color: #101917; }
+    .photo-tile { background: #101917; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="leaf">🌿</div>
+      <div style="min-width:0">
+        <h1>Биология</h1>
+        <small id="modeLabel">конспекты с фото</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btnLogin">🔑 Войти</button>
+      <button class="btn ghost" id="btnLogout" style="display:none">Выйти</button>
+      <button class="btn primary" id="btnNew" style="display:none">＋ Запись</button>
+      <button class="btn" id="btnStats" style="display:none">👁 Посещаемость</button>
+    </div>
+  </header>
+
+  <section class="view active" id="listView">
+    <div class="toolbar">
+      <div class="search">
+        <span class="icon">🔍</span>
+        <input id="search" type="search" placeholder="Поиск по теме, тексту, дате" autocomplete="off" />
+      </div>
+    </div>
+    <div class="filters">
+      <select id="fTopicFilter" aria-label="Фильтр по разделу">
+        <option value="">Все разделы</option>
+      </select>
+      <select id="fPeriodFilter" aria-label="Фильтр по дате">
+        <option value="">За всё время</option>
+        <option value="7">За неделю</option>
+        <option value="30">За месяц</option>
+        <option value="90">За 3 месяца</option>
+      </select>
+      <button class="btn ghost" id="btnResetFilters" type="button">Сбросить</button>
+    </div>
+    <div id="cards" class="grid"></div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <section class="view" id="editorView">
+    <div class="sheet">
+      <div class="editor-head">
+        <button class="btn ghost" id="btnBack">← Назад</button>
+        <h2 id="editorTitle">Новая запись</h2>
+      </div>
+
+      <div class="row">
+        <div class="field" style="flex:1 1 190px">
+          <label for="fDate">Дата конспекта</label>
+          <input id="fDate" type="date" />
+        </div>
+        <div class="field" style="flex:1 1 190px">
+          <label for="fTopic">Раздел</label>
+          <input id="fTopic" type="text" placeholder="Цитология" list="topics" />
+          <datalist id="topics">
+            <option>Ботаника</option>
+            <option>Зоология</option>
+            <option>Анатомия человека</option>
+            <option>Цитология</option>
+            <option>Генетика</option>
+            <option>Экология</option>
+            <option>Эволюция</option>
+            <option>Микробиология</option>
+            <option>Биохимия</option>
+          </datalist>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fTitle">Тема</label>
+        <input id="fTitle" type="text" placeholder="Например: Строение клетки" />
+      </div>
+
+      <div class="field">
+        <label for="fNote">Текст конспекта (необязательно)</label>
+        <textarea id="fNote" placeholder="Можно не заполнять, если всё на фото…"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Фотографии</label>
+        <div class="photo-actions">
+          <button class="btn soft" id="btnCamera">📷 Сделать фото</button>
+          <button class="btn" id="btnGallery">🖼 Из галереи</button>
+          <button class="btn" id="btnPresent" style="display:none">▶ Презентация</button>
+          <button class="btn" id="btnSaveAll" style="display:none">⬇ Все фото в галерею</button>
+        </div>
+        <input id="fileCamera" type="file" accept="image/*" capture="environment" multiple hidden />
+        <input id="fileGallery" type="file" accept="image/*" multiple hidden />
+        <div class="photo-grid" id="photoGrid"></div>
+        <div class="hint" id="photoHint">Нажмите на фото, чтобы открыть показ на весь экран.</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary grow" id="btnSave">Сохранить</button>
+        <button class="btn danger" id="btnDelete">Удалить</button>
+      </div>
+
+      <div class="ro-hint" id="readOnlyHint" style="display:none">
+        👁 Режим просмотра. Чтобы менять записи, нажмите «🔑 Войти».
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="saveModal">
+  <div class="panel">
+    <div class="panel-head">
+      <h3 id="saveTitle">Сохранение в галерею</h3>
+      <button class="btn icon ghost" id="saveClose">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="progress">
+        <span id="saveCounter">1 из 1</span>
+        <span class="bar"><i id="saveBar" style="width:0%"></i></span>
+      </div>
+      <div class="preview"><img id="savePreview" alt="Фото" /></div>
+      <div class="hint" id="saveHint"></div>
+    </div>
+    <div class="panel-foot">
+      <button class="btn primary grow" id="saveDownload">⬇ Скачать</button>
+      <button class="btn grow" id="saveOne">📤 Поделиться</button>
+      <button class="btn ghost" id="saveSkip">Пропустить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="pwModal">
+  <div class="panel" style="max-width:420px">
+    <div class="panel-head">
+      <h3>Пароль для редактирования</h3>
+      <button class="btn icon ghost" id="pwCancel">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="field" style="margin:0">
+        <label for="pwInput">Пароль</label>
+        <input id="pwInput" type="password" placeholder="Введите пароль" autocomplete="current-password" />
+        <div class="hint">Смотреть конспекты может любой. Пароль нужен только для изменений.</div>
+      </div>
+    </div>
+    <div class="panel-foot">
+      <button class="btn primary grow" id="pwOk">Войти</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="statsModal">
+  <div class="panel" style="max-width:680px">
+    <div class="panel-head">
+      <h3>Посещаемость сайта</h3>
+      <button class="btn icon ghost" id="statsCancel">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="row" style="gap:14px; margin-bottom:16px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:140px; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:12px;">
+          <div style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;">уникальных сессий</div>
+          <div style="font-size:26px; font-weight:700; color:var(--ink);" id="statsTotal">—</div>
+        </div>
+        <div style="flex:1; min-width:140px; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:12px;">
+          <div style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;">визитов сегодня</div>
+          <div style="font-size:26px; font-weight:700; color:var(--ink);" id="statsToday">—</div>
+        </div>
+        <div style="flex:1; min-width:140px; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:12px;">
+          <div style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;">всего просмотров</div>
+          <div style="font-size:26px; font-weight:700; color:var(--ink);" id="statsAllViews">—</div>
+        </div>
+      </div>
+      <div style="margin-bottom:12px; font-size:12px; color:var(--muted);">
+        <label for="statsSince">Показать за период (с даты):</label><br />
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px;">
+          <input id="statsSince" type="date" style="padding:8px 10px; border:1px solid var(--line); border-radius:10px; flex:1 1 180px; max-width:220px; background:var(--surface);" />
+          <button class="btn primary" id="statsLoad">Обновить</button>
+        </div>
+      </div>
+
+      <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Последние посещения (кто/когда):</div>
+      <div id="statsRecent" style="max-height:260px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:8px; background:var(--surface-2);"></div>
+
+      <div style="font-size:12px; color:var(--muted); margin:12px 0 8px;">По датам:</div>
+      <div id="statsByDate" style="max-height:160px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:8px; background:var(--surface-2);"></div>
+
+      <div style="font-size:12px; color:var(--muted); margin:12px 0 8px;">По страницам:</div>
+      <div id="statsByPath" style="max-height:140px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:8px; background:var(--surface-2);"></div>
+    </div>
+    <div class="panel-foot">
+      <button class="btn" id="statsClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="presenter" id="presenter" aria-label="Просмотр фото" role="dialog" aria-modal="true">
+  <div class="topbar">
+    <button class="iconbtn" id="presClose" aria-label="Закрыть">✕</button>
+    <div class="title" id="presTitle"></div>
+    <div class="count" id="presCount"></div>
+    <button class="iconbtn" id="presPlay" aria-label="Автопрокрутка" title="Автопрокрутка">▶</button>
+    <button class="iconbtn" id="presFull" aria-label="На весь экран" title="На весь экран">⛶</button>
+  </div>
+
+  <div class="stage" id="presStage">
+    <img id="presImg" alt="Фото" draggable="false" />
+    <div class="hint-toast" id="presHint"></div>
+  </div>
+
+  <div class="dots" id="presDots"></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CONFIG = window.BIO_CONFIG || {};
+  var REMOTE = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+  var BUCKET = CONFIG.BUCKET || "bio-photos";
+
+  var DB_NAME = "bio-notes-db";
+  var DB_VERSION = 1;
+  var MAX_DIM = 2400;
+  var QUALITY = 0.86;
+  var THUMB_DIM = 480;
+
+  var state = { notes: [], photos: [], current: null, isNew: false, db: null };
+
+  var el = {
+    listView: document.getElementById("listView"),
+    editorView: document.getElementById("editorView"),
+    cards: document.getElementById("cards"),
+    search: document.getElementById("search"),
+    fTopicFilter: document.getElementById("fTopicFilter"),
+    fPeriodFilter: document.getElementById("fPeriodFilter"),
+    status: document.getElementById("status"),
+    modeLabel: document.getElementById("modeLabel"),
+    editorTitle: document.getElementById("editorTitle"),
+    fDate: document.getElementById("fDate"),
+    fTopic: document.getElementById("fTopic"),
+    fTitle: document.getElementById("fTitle"),
+    fNote: document.getElementById("fNote"),
+    photoGrid: document.getElementById("photoGrid"),
+    btnSaveAll: document.getElementById("btnSaveAll"),
+    photoHint: document.getElementById("photoHint"),
+    toast: document.getElementById("toast"),
+    saveModal: document.getElementById("saveModal"),
+    savePreview: document.getElementById("savePreview"),
+    saveCounter: document.getElementById("saveCounter"),
+    saveBar: document.getElementById("saveBar"),
+    saveHint: document.getElementById("saveHint"),
+    saveTitle: document.getElementById("saveTitle"),
+    pwModal: document.getElementById("pwModal"),
+    pwInput: document.getElementById("pwInput"),
+    statsModal: document.getElementById("statsModal"),
+    statsTotal: document.getElementById("statsTotal"),
+    statsToday: document.getElementById("statsToday"),
+    statsAllViews: document.getElementById("statsAllViews"),
+    statsSince: document.getElementById("statsSince"),
+    statsLoad: document.getElementById("statsLoad"),
+    statsByPath: document.getElementById("statsByPath"),
+    statsByDate: document.getElementById("statsByDate"),
+    statsRecent: document.getElementById("statsRecent"),
+  };
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function isoDate(value) {
+    if (!value) return todayISO();
+    return String(value).slice(0, 10);
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "Без даты";
+    var p = String(iso).split("-");
+    if (p.length !== 3) return iso;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(d.getTime())) return iso;
+    try {
+      return d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+    } catch (e) { return iso; }
+  }
+
+  function uid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  function toast(msg, isErr) {
+    el.toast.textContent = msg;
+    el.toast.className = "toast show" + (isErr ? " err" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.toast.className = "toast" + (isErr ? " err" : ""); }, 3400);
+  }
+
+  function setBusy(btn, busy, label) {
+    if (!btn) return;
+    if (busy) {
+      btn.dataset.label = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner"></span>' + (label || "");
+      btn.disabled = true;
+    } else {
+      btn.innerHTML = btn.dataset.label || btn.innerHTML;
+      btn.disabled = false;
+    }
+  }
+
+  function fmtSize(bytes) {
+    if (!bytes) return "";
+    if (bytes < 1024) return bytes + " Б";
+    if (bytes < 1048576) return (bytes / 1024).toFixed(0) + " КБ";
+    return (bytes / 1048576).toFixed(1) + " МБ";
+  }
+
+  // ---------------------------------------------------------------- пароль
+
+  var pw = { value: null, pending: null };
+
+  function readStoredPassword() {
+    try { return sessionStorage.getItem("bio-admin-pw") || null; } catch (e) { return null; }
+  }
+
+  function storePassword(value) {
+    pw.value = value;
+    try { sessionStorage.setItem("bio-admin-pw", value); } catch (e) { /* приватный режим */ }
+  }
+
+  function clearPassword() {
+    pw.value = null;
+    try { sessionStorage.removeItem("bio-admin-pw"); } catch (e) { /* игнорируем */ }
+  }
+
+  function askPassword() {
+    if (pw.pending) return pw.pending;
+    pw.pending = new Promise(function (resolve, reject) {
+      el.pwInput.value = "";
+      el.pwModal.classList.add("open");
+      setTimeout(function () { el.pwInput.focus(); }, 50);
+
+      function cleanup() {
+        el.pwModal.classList.remove("open");
+        document.getElementById("pwOk").removeEventListener("click", ok);
+        document.getElementById("pwCancel").removeEventListener("click", cancel);
+        el.pwInput.removeEventListener("keydown", key);
+        pw.pending = null;
+      }
+
+      function ok() {
+        var value = el.pwInput.value;
+        if (!value) { el.pwInput.focus(); return; }
+
+        // Пароль уходит в HTTP-заголовок, а он допускает только ISO-8859-1.
+        // Иначе fetch падает ещё до отправки запроса.
+        if (/[^\x20-\x7E]/.test(value)) {
+          toast("Пароль может содержать только латиницу, цифры и символы", true);
+          el.pwInput.focus();
+          return;
+        }
+
+        cleanup();
+        // ВАЖНО: пароль здесь НЕ сохраняем — он ещё не проверен.
+        // Сохранение происходит только после успешного входа.
+        resolve(value);
+      }
+
+      function cancel() {
+        cleanup();
+        reject(new Error("Запись отменена: нужен пароль"));
+      }
+
+      function key(e) {
+        if (e.key === "Enter") { e.preventDefault(); ok(); }
+        if (e.key === "Escape") { e.preventDefault(); cancel(); }
+      }
+
+      document.getElementById("pwOk").addEventListener("click", ok);
+      document.getElementById("pwCancel").addEventListener("click", cancel);
+      el.pwInput.addEventListener("keydown", key);
+    });
+    return pw.pending;
+  }
+
+  function withPassword() {
+    pw.value = pw.value || readStoredPassword();
+    return pw.value ? Promise.resolve(pw.value) : askPassword();
+  }
+
+  // --- состояние входа -------------------------------------------------------
+  // Вошёл = есть пароль в sessionStorage. Пока не вошёл, сайт только для
+  // просмотра: нет кнопки «＋ Запись», записи не редактируются.
+
+  function isLoggedIn() {
+    return !!(pw.value || readStoredPassword());
+  }
+
+  function syncAuthUI() {
+    var logged = isLoggedIn();
+
+    var newBtn = document.getElementById("btnNew");
+    if (newBtn) newBtn.style.display = logged ? "" : "none";
+
+    var loginBtn = document.getElementById("btnLogin");
+    var logoutBtn = document.getElementById("btnLogout");
+    var statsBtn = document.getElementById("btnStats");
+    if (loginBtn) loginBtn.style.display = logged ? "none" : "";
+    if (logoutBtn) logoutBtn.style.display = logged ? "" : "none";
+    if (statsBtn) statsBtn.style.display = logged ? "" : "none";
+
+    document.body.classList.toggle("readonly", !logged);
+  }
+
+  function login() {
+    return withPassword().then(function (password) {
+      // Пароль проверяется на сервере действием check.
+      // 200 — верный пароль, 401 — неверный.
+      return fetchJson(API.fn(), {
+        method: "POST",
+        headers: anonHeaders({
+          "Content-Type": "application/json",
+          "x-admin-password": password
+        }),
+        body: JSON.stringify({ action: "check" })
+      }).then(function (json) {
+        if (!json || !json.ok) throw new Error("Неверный пароль");
+        storePassword(password);
+        syncAuthUI();
+        toast("Вход выполнен");
+        return true;
+      }).catch(function (err) {
+        if (err.status === 401) {
+          clearPassword();
+          syncAuthUI();
+          toast("Неверный пароль", true);
+          return false;
+        }
+        throw err;
+      });
+    }).catch(function (err) {
+      // Локальный режим: проверять негде, просто входим.
+      if (!REMOTE) {
+        storePassword(pw.value || "local");
+        syncAuthUI();
+        toast("Вход выполнен");
+        return true;
+      }
+      toast("Не удалось войти: " + err.message, true);
+      return false;
+    });
+  }
+
+  function logout() {
+    clearPassword();
+    syncAuthUI();
+    showList();
+    toast("Вы вышли из аккаунта");
+  }
+
+  // Запись считается пустой, если нет ни темы, ни текста, ни фото.
+  function isEmptyNote(note) {
+    var hasTitle = Boolean(String(note.title || "").trim());
+    var hasBody = Boolean(String(note.body || "").trim());
+    var hasTopic = Boolean(String(note.topic || "").trim());
+    var hasPhotos = Boolean(note.photos && note.photos.length);
+    return !hasTitle && !hasBody && !hasTopic && !hasPhotos;
+  }
+
+  // ------------------------------------------------------------ изображения
+
+  function loadImage(fileLike) {
+    if (typeof fileLike === "string") {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = function () { resolve(img); };
+        img.onerror = function () { reject(new Error("Не удалось загрузить изображение")); };
+        img.src = fileLike;
+      });
+    }
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(fileLike);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Не удалось прочитать изображение")); };
+      img.src = url;
+    });
+  }
+
+  function toBlob(canvas, type, quality) {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (b) {
+        if (b) resolve(b);
+        else reject(new Error("Не удалось сжать изображение"));
+      }, type, quality);
+    });
+  }
+
+  function resize(img, maxDim) {
+    var w = img.naturalWidth || img.width;
+    var h = img.naturalHeight || img.height;
+    var scale = Math.min(1, maxDim / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement("canvas");
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return canvas;
+  }
+
+  function compress(file) {
+    if (/^image\/(gif|svg\+xml)$/i.test(file.type)) {
+      return Promise.resolve({ blob: file, width: 0, height: 0 });
+    }
+    return loadImage(file).then(function (img) {
+      var canvas = resize(img, MAX_DIM);
+      return toBlob(canvas, "image/jpeg", QUALITY).then(function (blob) {
+        return { blob: blob, width: canvas.width, height: canvas.height };
+      });
+    });
+  }
+
+  function makeThumb(blob) {
+    return loadImage(blob).then(function (img) {
+      var canvas = resize(img, THUMB_DIM);
+      return toBlob(canvas, "image/jpeg", 0.78);
+    });
+  }
+
+  function blobToDataUrl(blob) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result)); };
+      reader.onerror = function () { reject(new Error("Не удалось прочитать файл")); };
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function safeName(note, index) {
+    var base = (isoDate(note.date)) + "_" + (note.title || "конспект");
+    base = base.replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "_").slice(0, 70);
+    return base + "_" + (index + 1) + ".jpg";
+  }
+
+  // ------------------------------------------------------- локальное хранилище
+
+  function openDB() {
+    return new Promise(function (resolve, reject) {
+      if (!("indexedDB" in window)) { reject(new Error("Браузер не поддерживает IndexedDB")); return; }
+      var req;
+      try { req = indexedDB.open(DB_NAME, DB_VERSION); }
+      catch (e) { reject(new Error("Хранилище недоступно: " + e.message)); return; }
+
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains("notes")) db.createObjectStore("notes", { keyPath: "id" });
+        if (!db.objectStoreNames.contains("photos")) {
+          var s = db.createObjectStore("photos", { keyPath: "id" });
+          s.createIndex("noteId", "noteId", { unique: false });
+        }
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error("Ошибка открытия базы")); };
+    });
+  }
+
+  function tx(store, mode) { return state.db.transaction(store, mode).objectStore(store); }
+
+  function reqPromise(request) {
+    return new Promise(function (resolve, reject) {
+      request.onsuccess = function () { resolve(request.result); };
+      request.onerror = function () { reject(request.error); };
+    });
+  }
+
+  function getAllNotes() { return reqPromise(tx("notes", "readonly").getAll()); }
+  function getAllPhotos() { return reqPromise(tx("photos", "readonly").getAll()); }
+  function putNote(note) { return reqPromise(tx("notes", "readwrite").put(note)); }
+  function delNote(id) { return reqPromise(tx("notes", "readwrite").delete(id)); }
+  function putPhoto(photo) { return reqPromise(tx("photos", "readwrite").put(photo)); }
+  function deletePhoto(id) { return reqPromise(tx("photos", "readwrite").delete(id)); }
+
+  function photosOf(noteId) {
+    return reqPromise(tx("photos", "readonly").index("noteId").getAll(IDBKeyRange.only(noteId)));
+  }
+
+  var LocalStore = {
+    remote: false,
+
+    list: function () {
+      return Promise.all([getAllNotes(), getAllPhotos()]).then(function (res) {
+        var notes = res[0] || [];
+        var photos = res[1] || [];
+        var map = {};
+        photos.forEach(function (p) {
+          if (!map[p.noteId]) map[p.noteId] = [];
+          map[p.noteId].push(p);
+        });
+        notes.forEach(function (n) { n.photos = map[n.id] || []; });
+        return notes;
+      });
+    },
+
+    save: function (note) {
+      var now = new Date().toISOString();
+      var row = {
+        id: note.id || uid(),
+        date: isoDate(note.date),
+        topic: note.topic || "",
+        title: note.title || "",
+        body: note.body || "",
+        createdAt: note.createdAt || now,
+        updatedAt: now
+      };
+      return putNote(row).then(function () { return row; });
+    },
+
+    remove: function (id) {
+      return photosOf(id).then(function (list) {
+        return Promise.all(list.map(function (p) { return deletePhoto(p.id); }));
+      }).then(function () { return delNote(id); });
+    },
+
+    addPhotos: function (noteId, files) {
+      var added = 0;
+      var chain = Promise.resolve();
+      files.forEach(function (file) {
+        chain = chain.then(function () {
+          return compress(file).then(function (res) {
+            return makeThumb(res.blob).then(function (thumb) {
+              return putPhoto({
+                id: uid(),
+                noteId: noteId,
+                blob: res.blob,
+                thumb: thumb,
+                width: res.width,
+                height: res.height,
+                size: res.blob.size,
+                createdAt: new Date().toISOString()
+              }).then(function () { added += 1; });
+            });
+          });
+        });
+      });
+      return chain.then(function () { return added; });
+    },
+
+    removePhoto: function (photo) { return deletePhoto(photo.id); },
+
+    photos: photosOf,
+
+    src: function (photo, preferThumb) {
+      var blob = preferThumb && photo.thumb ? photo.thumb : photo.blob;
+      return blob ? URL.createObjectURL(blob) : "";
+    },
+
+    blob: function (photo) {
+      return photo.blob ? Promise.resolve(photo.blob) : Promise.reject(new Error("Файл не найден"));
+    },
+
+    release: function (url) {
+      if (url && url.indexOf("blob:") === 0) URL.revokeObjectURL(url);
+    }
+  };
+
+  // -------------------------------------------------------- Supabase хранилище
+
+  var API = {
+    rest: function (path) { return CONFIG.SUPABASE_URL + "/rest/v1/" + path; },
+    storage: function (path) { return CONFIG.SUPABASE_URL + "/storage/v1/object/public/" + BUCKET + "/" + path; },
+    fn: function () { return CONFIG.SUPABASE_URL + "/functions/v1/" + (CONFIG.ADMIN_FUNCTION || "admin"); }
+  };
+
+  function anonHeaders(extra) {
+    var headers = {
+      "apikey": CONFIG.SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + CONFIG.SUPABASE_ANON_KEY
+    };
+    if (extra) Object.keys(extra).forEach(function (k) { headers[k] = extra[k]; });
+    return headers;
+  }
+
+  function fetchJson(url, options) {
+    return fetch(url, options).then(function (res) {
+      if (!res.ok) {
+        return res.text().then(function (text) {
+          var err = new Error("HTTP " + res.status + ": " + String(text).slice(0, 220));
+          err.status = res.status;
+          throw err;
+        });
+      }
+      return res.json();
+    });
+  }
+
+  function adminCall(action, payload) {
+    return withPassword().then(function (password) {
+      return fetchJson(API.fn(), {
+        method: "POST",
+        headers: anonHeaders({
+          "Content-Type": "application/json",
+          "x-admin-password": password
+        }),
+        body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+      }).catch(function (err) {
+        if (err.status === 401) {
+          clearPassword();
+          syncAuthUI();
+          throw new Error("Неверный пароль");
+        }
+        throw err;
+      });
+    }).then(function (json) {
+      if (!json || !json.ok) throw new Error((json && json.error) || "Ошибка сервера");
+      return json.data;
+    });
+  }
+
+  var RemoteStore = {
+    remote: true,
+
+    list: function () {
+      return Promise.all([
+        fetchJson(API.rest("notes?select=*&order=date.desc,created_at.desc"), { headers: anonHeaders() }),
+        fetchJson(API.rest("photos?select=*&order=created_at.asc"), { headers: anonHeaders() })
+      ]).then(function (res) {
+        var notes = res[0] || [];
+        var photos = res[1] || [];
+        var map = {};
+        photos.forEach(function (p) {
+          if (!map[p.note_id]) map[p.note_id] = [];
+          map[p.note_id].push(p);
+        });
+        return notes.map(function (n) {
+          n.date = isoDate(n.date);
+          n.body = n.body || "";
+          n.photos = map[n.id] || [];
+          return n;
+        });
+      });
+    },
+
+    save: function (note) {
+      return adminCall("save", {
+        note: {
+          id: note.id || null,
+          date: isoDate(note.date),
+          topic: note.topic || "",
+          title: note.title || "",
+          body: note.body || ""
+        }
+      }).then(function (row) {
+        row.date = isoDate(row.date);
+        return row;
+      });
+    },
+
+    remove: function (id) { return adminCall("delete", { id: id }); },
+
+    addPhotos: function (noteId, files) {
+      var added = 0;
+      var chain = Promise.resolve();
+      files.forEach(function (file) {
+        chain = chain.then(function () {
+          return compress(file).then(function (res) {
+            return makeThumb(res.blob).then(function (thumbBlob) {
+              return Promise.all([blobToDataUrl(res.blob), blobToDataUrl(thumbBlob)]).then(function (urls) {
+                return adminCall("photoUpload", {
+                  noteId: noteId,
+                  photoId: uid(),
+                  full: urls[0],
+                  thumb: urls[1],
+                  width: res.width,
+                  height: res.height,
+                  size: res.blob.size
+                });
+              });
+            });
+          }).then(function () { added += 1; });
+        });
+      });
+      return chain.then(function () { return added; });
+    },
+
+    removePhoto: function (photo) { return adminCall("photoDelete", { id: photo.id }); },
+
+    photos: function (noteId) {
+      return fetchJson(API.rest("photos?select=*&note_id=eq." + encodeURIComponent(noteId) + "&order=created_at.asc"), { headers: anonHeaders() });
+    },
+
+    src: function (photo, preferThumb) {
+      var path = preferThumb ? (photo.thumb_path || photo.path) : photo.path;
+      return path ? API.storage(path) : "";
+    },
+
+    blob: function (photo) {
+      var src = RemoteStore.src(photo, false);
+      if (!src) return Promise.reject(new Error("Нет файла"));
+      return fetch(src).then(function (res) {
+        if (!res.ok) throw new Error("Не удалось скачать фото: HTTP " + res.status);
+        return res.blob();
+      });
+    },
+
+    release: function () { /* для сетевых ссылок освобождать нечего */ }
+  };
+
+  var Store = REMOTE ? RemoteStore : LocalStore;
+
+  // ------------------------------------------------------------- статистика визитов
+
+  var visitSessionId = sessionStorage.getItem("bio-visit-session");
+  var visitTracked = sessionStorage.getItem("bio-visit-tracked");
+  if (!visitSessionId) {
+    visitSessionId = uid();
+    try { sessionStorage.setItem("bio-visit-session", visitSessionId); } catch (e) {}
+  }
+
+  function trackPageView() {
+    if (!REMOTE) return;
+    if (visitTracked === "1") return;
+    var payload = {
+      action: "pageView",
+      path: location.pathname || "/",
+      referrer: document.referrer || "",
+      screen: (window.screen ? window.screen.width + "x" + window.screen.height : ""),
+      language: (navigator.language || ""),
+      session_id: visitSessionId
+    };
+    fetch(API.fn(), {
+      method: "POST",
+      headers: anonHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify(payload)
+    }).then(function () {
+      try { sessionStorage.setItem("bio-visit-tracked", "1"); } catch (e) {}
+    }).catch(function () { /* статистика не критична */ });
+  }
+
+  // ------------------------------------------------------------- отображение
+
+  function renderPhotos(photos) {
+    state.photos = photos || [];
+    el.photoGrid.innerHTML = "";
+
+    state.photos.forEach(function (photo, index) {
+      var tile = document.createElement("div");
+      tile.className = "photo-tile";
+
+      var img = document.createElement("img");
+      var thumbSrc = Store.src(photo, true);
+      img.src = thumbSrc;
+      img.alt = "Фото " + (index + 1);
+      img.loading = "lazy";
+      img.addEventListener("click", function () { openPresenter(index); });
+      if (thumbSrc.indexOf("blob:") === 0) {
+        img.addEventListener("load", function () { Store.release(thumbSrc); }, { once: true });
+        img.addEventListener("error", function () { Store.release(thumbSrc); }, { once: true });
+      }
+
+      var overlay = document.createElement("div");
+      overlay.className = "overlay";
+
+      var saveBtn = document.createElement("button");
+      saveBtn.className = "mini";
+      saveBtn.textContent = "⬇ В галерею";
+      saveBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        startSaveAll([photo], state.current || {});
+      });
+
+      var delBtn = document.createElement("button");
+      delBtn.className = "mini del";
+      delBtn.textContent = "✕";
+      delBtn.setAttribute("aria-label", "Удалить фото");
+      delBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        removePhoto(photo);
+      });
+
+      overlay.appendChild(saveBtn);
+      if (isLoggedIn()) overlay.appendChild(delBtn);
+      tile.appendChild(img);
+      tile.appendChild(overlay);
+      el.photoGrid.appendChild(tile);
+    });
+
+    el.btnSaveAll.style.display = state.photos.length ? "" : "none";
+    var presBtn = document.getElementById("btnPresent");
+    if (presBtn) presBtn.style.display = state.photos.length ? "" : "none";
+    if (state.photos.length) {
+      var total = state.photos.reduce(function (s, p) { return s + (p.size || 0); }, 0);
+      el.btnSaveAll.textContent = "⬇ Все фото в галерею (" + state.photos.length + ")";
+      el.photoHint.textContent = "Всего фото: " + state.photos.length + (total ? " · " + fmtSize(total) : "");
+    }
+  }
+
+  function removePhoto(photo) {
+    if (!confirm("Удалить это фото?")) return;
+    Store.removePhoto(photo).then(function () {
+      return Store.photos(state.current.id);
+    }).then(function (rest) {
+      renderPhotos(rest);
+      toast("Фото удалено");
+    }).catch(function (err) {
+      toast("Ошибка: " + err.message, true);
+    });
+  }
+
+  function openPresenterFromPhoto(photo) {
+    var i = state.photos.indexOf(photo);
+    openPresenter(i >= 0 ? i : 0);
+  }
+
+  // ------------------------------------------------------- режим презентации
+  //
+  // Полноэкранный показ фотографий записи: листание свайпом, стрелками,
+  // клавиатурой, точками внизу; автопрокрутка и полноэкранный режим.
+
+  var pres = {
+    photos: [],
+    index: 0,
+    opacityPending: null,
+    timer: null,
+    playing: false,
+    interval: 4000,
+    touchStartX: 0,
+    touchStartY: 0,
+    swiped: false,
+    hideTimer: null,
+    scale: 1,
+    panX: 0,
+    panY: 0,
+    initialDist: 0,
+    initialScale: 1,
+    lastTouchX: 0,
+    lastTouchY: 0,
+    isPinching: false,
+    isPanning: false,
+    lastTapTime: 0
+  };
+
+  function presEl(id) { return document.getElementById(id); }
+
+  function presSetImage(photo, direction) {
+    var img = presEl("presImg");
+    var src = Store.src(photo, false);
+
+    if (pres.opacityPending) {
+      Store.release(pres.opacityPending);
+      pres.opacityPending = null;
+    }
+
+    if (direction) img.className = direction > 0 ? "sliding-left" : "sliding-right";
+
+    presResetZoom(false);
+    img.src = src;
+    pres.opacityPending = src.indexOf("blob:") === 0 ? src : null;
+
+    // Небольшая пауза для анимации, затем показать новое фото.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { img.className = ""; });
+    });
+  }
+
+  function presRenderDots() {
+    var dots = presEl("presDots");
+    dots.innerHTML = "";
+
+    if (pres.photos.length < 2) { dots.style.display = "none"; return; }
+    dots.style.display = "";
+
+    pres.photos.forEach(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Фото " + (i + 1));
+      if (i === pres.index) b.className = "current";
+      b.addEventListener("click", function () { presGoTo(i); });
+      dots.appendChild(b);
+    });
+  }
+
+  function presUpdate() {
+    var photo = pres.photos[pres.index];
+    if (!photo) return;
+
+    presEl("presCount").textContent = (pres.index + 1) + " / " + pres.photos.length;
+
+    var note = state.current || {};
+    var name = note.title || note.topic || "Конспект";
+    presEl("presTitle").textContent = name + (note.date ? " · " + formatDate(note.date) : "");
+
+    var prevBtn = presEl("presPrev");
+    var nextBtn = presEl("presNext");
+    if (prevBtn) prevBtn.disabled = pres.index === 0;
+    if (nextBtn) nextBtn.disabled = pres.index === pres.photos.length - 1;
+
+    presRenderDots();
+    presPrefetch();
+  }
+
+  // Подгружает соседние фото заранее, чтобы листание было без пауз.
+  function presPrefetch() {
+    [pres.index - 1, pres.index + 1].forEach(function (i) {
+      var photo = pres.photos[i];
+      if (!photo) return;
+      var src = Store.src(photo, false);
+      if (src.indexOf("blob:") === 0) {
+        var probe = new Image();
+        probe.onload = probe.onerror = function () { Store.release(src); };
+        probe.src = src;
+      } else {
+        var img = new Image();
+        img.src = src;
+      }
+    });
+  }
+
+  function presShowHint(text) {
+    var hint = presEl("presHint");
+    hint.textContent = text;
+    hint.classList.add("show");
+    clearTimeout(presShowHint._t);
+    presShowHint._t = setTimeout(function () { hint.classList.remove("show"); }, 1600);
+  }
+
+  function presGoTo(index, direction) {
+    if (!pres.photos.length) return;
+    var next = Math.max(0, Math.min(pres.photos.length - 1, index));
+    if (next === pres.index && direction === undefined) return;
+
+    var dir = direction !== undefined ? direction : (next > pres.index ? 1 : -1);
+    pres.index = next;
+
+    presSetImage(pres.photos[pres.index], dir);
+    presUpdate();
+  }
+
+  function presApplyTransform(animate) {
+    var img = presEl("presImg");
+    if (!img) return;
+    if (animate) img.classList.add("animating");
+    else img.classList.remove("animating");
+    img.style.transform = "translate3d(" + pres.panX + "px, " + pres.panY + "px, 0) scale(" + pres.scale + ")";
+  }
+
+  function presResetZoom(animate) {
+    pres.scale = 1;
+    pres.panX = 0;
+    pres.panY = 0;
+    pres.isPinching = false;
+    pres.isPanning = false;
+    presApplyTransform(animate);
+  }
+
+  function presNext() {
+    if (pres.index >= pres.photos.length - 1) {
+      if (pres.playing) { presGoTo(0, 1); return; }
+      return;
+    }
+    presGoTo(pres.index + 1, 1);
+  }
+
+  function presPrev() {
+    if (pres.index <= 0) return;
+    presGoTo(pres.index - 1, -1);
+  }
+
+  function presStartAutoplay() {
+    if (pres.photos.length < 2) return;
+    pres.playing = true;
+    presEl("presPlay").textContent = "❚❚";
+    presEl("presPlay").classList.add("active");
+    presShowHint("Автопрокрутка: " + (pres.interval / 1000) + " с");
+
+    clearInterval(pres.timer);
+    pres.timer = setInterval(presNext, pres.interval);
+  }
+
+  function presStopAutoplay(quiet) {
+    pres.playing = false;
+    clearInterval(pres.timer);
+    pres.timer = null;
+    presEl("presPlay").textContent = "▶";
+    presEl("presPlay").classList.remove("active");
+    if (!quiet) presShowHint("Автопрокрутка остановлена");
+  }
+
+  function presToggleAutoplay() {
+    if (pres.playing) presStopAutoplay();
+    else presStartAutoplay();
+  }
+
+  function toggleFullscreen() {
+    var node = presEl("presenter");
+    var fsElement = document.fullscreenElement || document.webkitFullscreenElement;
+
+    if (fsElement) {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) exit.call(document);
+      
+      if (screen.orientation && screen.orientation.unlock) {
+        screen.orientation.unlock().catch(function(){});
+      }
+      return;
+    }
+
+    var request = node.requestFullscreen || node.webkitRequestFullscreen;
+    if (request) {
+      var result = request.call(node);
+      if (result && result.catch) result.catch(function () { /* браузер запретил */ });
+      
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(function(e) {
+          console.log("Ориентация не заблокирована:", e);
+        });
+      }
+    } else {
+      presShowHint("Браузер не поддерживает полный экран");
+    }
+  }
+
+  function presHideUI() {
+    var node = presEl("presenter");
+    node.classList.add("hide-ui");
+    clearTimeout(pres.hideTimer);
+    pres.hideTimer = setTimeout(function () { node.classList.remove("hide-ui"); }, 2500);
+  }
+
+  function openPresenter(startIndex) {
+    if (!state.photos.length) {
+      toast("Нет фото для показа", true);
+      return;
+    }
+
+    pres.photos = state.photos.slice();
+    pres.index = Math.max(0, Math.min(pres.photos.length - 1, startIndex || 0));
+
+    presEl("presenter").classList.add("open");
+    document.body.style.overflow = "hidden";
+
+    presSetImage(pres.photos[pres.index], 0);
+    presUpdate();
+    presStopAutoplay(true);
+  }
+
+  function closePresenter() {
+    presResetZoom(false);
+    presStopAutoplay(true);
+    presEl("presenter").classList.remove("open");
+    document.body.style.overflow = "";
+
+    if (pres.opacityPending) {
+      Store.release(pres.opacityPending);
+      pres.opacityPending = null;
+    }
+    presEl("presImg").removeAttribute("src");
+
+    var fsElement = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsElement) {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) exit.call(document);
+    }
+  }
+
+  // Свайпы, зум (pinch-to-zoom / double tap / колесо мыши) и перемещение фото
+  (function bindPresenterGestures() {
+    var stage = presEl("presStage");
+    var img = presEl("presImg");
+
+    function getDistance(t1, t2) {
+      var dx = t1.clientX - t2.clientX;
+      var dy = t1.clientY - t2.clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    stage.addEventListener("touchstart", function (e) {
+      if (e.touches.length === 2) {
+        // Начало масштабирования двумя пальцами
+        pres.isPinching = true;
+        pres.isPanning = false;
+        pres.initialDist = getDistance(e.touches[0], e.touches[1]);
+        pres.initialScale = pres.scale;
+        return;
+      }
+
+      if (e.touches.length === 1) {
+        var t = e.touches[0];
+        pres.touchStartX = t.clientX;
+        pres.touchStartY = t.clientY;
+        pres.lastTouchX = t.clientX;
+        pres.lastTouchY = t.clientY;
+        pres.swiped = false;
+
+        if (pres.scale > 1.05) {
+          pres.isPanning = true;
+        } else {
+          pres.isPanning = false;
+        }
+      }
+    }, { passive: false });
+
+    stage.addEventListener("touchmove", function (e) {
+      if (pres.isPinching && e.touches.length === 2) {
+        e.preventDefault();
+        var dist = getDistance(e.touches[0], e.touches[1]);
+        if (pres.initialDist > 0) {
+          var nextScale = pres.initialScale * (dist / pres.initialDist);
+          pres.scale = Math.max(1, Math.min(5, nextScale));
+          if (pres.scale <= 1) {
+            pres.panX = 0;
+            pres.panY = 0;
+          }
+          presApplyTransform(false);
+        }
+        return;
+      }
+
+      if (e.touches.length === 1) {
+        var t = e.touches[0];
+        var dx = t.clientX - pres.lastTouchX;
+        var dy = t.clientY - pres.lastTouchY;
+        pres.lastTouchX = t.clientX;
+        pres.lastTouchY = t.clientY;
+
+        if (pres.scale > 1.05) {
+          // Если картинка увеличена — двигаем её (pan)
+          e.preventDefault();
+          pres.panX += dx;
+          pres.panY += dy;
+
+          // Ограничиваем сдвиг в разумных пределах
+          var maxPanX = (window.innerWidth * (pres.scale - 1)) / 1.6;
+          var maxPanY = (window.innerHeight * (pres.scale - 1)) / 1.6;
+          pres.panX = Math.max(-maxPanX, Math.min(maxPanX, pres.panX));
+          pres.panY = Math.max(-maxPanY, Math.min(maxPanY, pres.panY));
+
+          presApplyTransform(false);
+        } else {
+          // Если картинка в нормальном масштабе — проверяем свайп
+          var totalDx = t.clientX - pres.touchStartX;
+          var totalDy = t.clientY - pres.touchStartY;
+          if (Math.abs(totalDx) > 12 && Math.abs(totalDx) > Math.abs(totalDy)) {
+            pres.swiped = true;
+          }
+        }
+      }
+    }, { passive: false });
+
+    stage.addEventListener("touchend", function (e) {
+      if (pres.isPinching) {
+        if (e.touches.length < 2) {
+          pres.isPinching = false;
+          if (pres.scale < 1.1) {
+            presResetZoom(true);
+          }
+        }
+        return;
+      }
+
+      if (e.changedTouches.length === 1) {
+        var t = e.changedTouches[0];
+        var totalDx = t.clientX - pres.touchStartX;
+        var totalDy = t.clientY - pres.touchStartY;
+
+        if (pres.scale > 1.05) {
+          pres.isPanning = false;
+          return;
+        }
+
+        // Двойной тап для быстрого зума (2.5x / 1x)
+        var now = Date.now();
+        if (Math.abs(totalDx) < 15 && Math.abs(totalDy) < 15) {
+          if (now - pres.lastTapTime < 300) {
+            pres.lastTapTime = 0;
+            if (pres.scale > 1.2) {
+              presResetZoom(true);
+            } else {
+              pres.scale = 2.5;
+              pres.panX = 0;
+              pres.panY = 0;
+              presApplyTransform(true);
+            }
+            return;
+          }
+          pres.lastTapTime = now;
+        }
+
+        // Перелистывание, только если картинка не приближена
+        if (Math.abs(totalDx) > 50 && Math.abs(totalDx) > Math.abs(totalDy)) {
+          if (totalDx < 0) presNext();
+          else presPrev();
+          return;
+        }
+
+        // Одиночный тап скрывает/показывает плашки интерфейса
+        if (Math.abs(totalDx) < 12 && Math.abs(totalDy) < 12 && !pres.swiped) {
+          var node = presEl("presenter");
+          if (node.classList.contains("hide-ui")) {
+            node.classList.remove("hide-ui");
+            clearTimeout(pres.hideTimer);
+          } else {
+            presHideUI();
+          }
+        }
+      }
+    });
+
+    // Масштабирование колесом мыши на ПК
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var delta = e.deltaY < 0 ? 0.25 : -0.25;
+      var nextScale = Math.max(1, Math.min(5, pres.scale + delta));
+      if (nextScale <= 1.05) {
+        presResetZoom(true);
+      } else {
+        pres.scale = nextScale;
+        presApplyTransform(false);
+      }
+    }, { passive: false });
+
+    // Клик по фону сцены (мышь) закрывает
+    stage.addEventListener("click", function (e) {
+      if (e.target === stage) {
+        closePresenter();
+      }
+    });
+  })();
+
+  function persistFilters() {
+    try {
+      localStorage.setItem("bio-filters", JSON.stringify({
+        q: el.search.value,
+        topic: el.fTopicFilter ? el.fTopicFilter.value : "",
+        period: el.fPeriodFilter ? el.fPeriodFilter.value : ""
+      }));
+    } catch (e) { /* приватный режим — не критично */ }
+  }
+
+  function restoreFilters() {
+    try {
+      var raw = localStorage.getItem("bio-filters");
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (saved.q) el.search.value = saved.q;
+      if (saved.topic && el.fTopicFilter) el.fTopicFilter.value = saved.topic;
+      if (saved.period && el.fPeriodFilter) el.fPeriodFilter.value = saved.period;
+    } catch (e) { /* игнорируем битые данные */ }
+  }
+
+  function fillTopicFilter() {
+    if (!el.fTopicFilter) return;
+    var current = el.fTopicFilter.value;
+    var seen = {};
+    state.notes.forEach(function (n) {
+      var t = String(n.topic || "").trim();
+      if (t) seen[t] = true;
+    });
+
+    var topics = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b, "ru"); });
+    el.fTopicFilter.innerHTML = "";
+    var all = document.createElement("option");
+    all.value = "";
+    all.textContent = "Все разделы";
+    el.fTopicFilter.appendChild(all);
+
+    topics.forEach(function (t) {
+      var opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      el.fTopicFilter.appendChild(opt);
+    });
+
+    if (current && topics.indexOf(current) >= 0) el.fTopicFilter.value = current;
+  }
+
+  function render() {
+    persistFilters();
+
+    var q = el.search.value.trim().toLowerCase();
+    var topicFilter = el.fTopicFilter ? el.fTopicFilter.value : "";
+    var period = el.fPeriodFilter ? Number(el.fPeriodFilter.value) || 0 : 0;
+
+    var cutoff = null;
+    if (period > 0) {
+      cutoff = new Date();
+      cutoff.setHours(0, 0, 0, 0);
+      cutoff.setDate(cutoff.getDate() - period);
+    }
+
+    var notes = state.notes.filter(function (n) {
+      // Пустые записи (без темы, текста и фото) не показываем никому.
+      if (isEmptyNote(n)) return false;
+
+      if (topicFilter && String(n.topic || "") !== topicFilter) return false;
+
+      if (cutoff) {
+        var parts = String(n.date || "").split("-");
+        if (parts.length === 3) {
+          var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          if (!isNaN(d.getTime()) && d < cutoff) return false;
+        }
+      }
+
+      if (!q) return true;
+      var hay = [n.title, n.topic, n.body, n.date, formatDate(n.date)].join(" ").toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+
+    notes = notes.slice().sort(function (a, b) {
+      var d = String(b.date || "").localeCompare(String(a.date || ""));
+      if (d !== 0) return d;
+      return String(b.created_at || b.createdAt || "").localeCompare(String(a.created_at || a.createdAt || ""));
+    });
+
+    el.cards.innerHTML = "";
+
+    if (!notes.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.innerHTML = q
+        ? '<div class="big">🔍</div><div>Ничего не найдено</div>'
+        : '<div class="big">🌱</div><div>Записей пока нет</div><div style="margin-top:6px">Нажмите «＋ Запись» и добавьте фото конспекта</div>';
+      el.cards.appendChild(empty);
+      return;
+    }
+
+    notes.forEach(function (note) {
+      var card = document.createElement("article");
+      card.className = "card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+
+      var thumb = document.createElement("div");
+      thumb.className = "thumb";
+      var cover = note.photos && note.photos.length ? note.photos[0] : null;
+      if (cover) {
+        var img = document.createElement("img");
+        var src = Store.src(cover, true);
+        img.src = src;
+        img.alt = "";
+        img.loading = "lazy";
+        if (src.indexOf("blob:") === 0) {
+          img.addEventListener("load", function () { Store.release(src); }, { once: true });
+          img.addEventListener("error", function () { Store.release(src); }, { once: true });
+        }
+        thumb.appendChild(img);
+      } else {
+        thumb.textContent = "🧬";
+      }
+
+      var body = document.createElement("div");
+      body.className = "body";
+
+      var date = document.createElement("span");
+      date.className = "date";
+      date.textContent = "📅 " + formatDate(note.date);
+
+      var h3 = document.createElement("h3");
+      h3.textContent = note.title || "Без темы";
+
+      var meta = document.createElement("p");
+      meta.className = "meta";
+      var parts = [];
+      if (note.topic) parts.push(note.topic);
+      if (note.photos && note.photos.length) parts.push("фото: " + note.photos.length);
+      meta.textContent = parts.join(" · ") || "Без фото";
+
+      body.appendChild(date);
+      body.appendChild(h3);
+      body.appendChild(meta);
+
+      card.appendChild(thumb);
+      card.appendChild(body);
+
+      card.addEventListener("click", function () { openEditor(note); });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEditor(note); }
+      });
+
+      el.cards.appendChild(card);
+    });
+  }
+
+  function showList() {
+    el.editorView.classList.remove("active");
+    el.listView.classList.add("active");
+    state.current = null;
+    state.photos = [];
+    window.scrollTo(0, 0);
+  }
+
+  function openEditor(note) {
+    // Без входа — только просмотр существующей записи.
+    if (!note && !isLoggedIn()) {
+      toast("Войдите, чтобы добавить запись", true);
+      return;
+    }
+
+    var readOnly = !isLoggedIn();
+
+    state.isNew = !note;
+    state.current = note ? Object.assign({}, note) : {
+      id: uid(),
+      date: todayISO(),
+      topic: "",
+      title: "",
+      body: "",
+      photos: []
+    };
+
+    el.editorTitle.textContent = state.isNew ? "Новая запись" : (note.title || "Запись");
+    el.fDate.value = isoDate(state.current.date);
+    el.fTitle.value = state.current.title || "";
+    el.fTopic.value = state.current.topic || "";
+    el.fNote.value = state.current.body || "";
+
+    // Подсказку про автоматическую дату показываем только при создании
+    // новой записи и когда можно редактировать. В режиме просмотра
+    // (не вошли в аккаунт) или при правке существующей записи она не нужна.
+    var dateHint = document.getElementById("dateHint");
+    if (dateHint) dateHint.style.display = (readOnly || !state.isNew) ? "none" : "";
+
+    applyReadOnly(readOnly);
+
+    el.listView.classList.remove("active");
+    el.editorView.classList.add("active");
+    el.photoGrid.innerHTML = "";
+    el.btnSaveAll.style.display = "none";
+    window.scrollTo(0, 0);
+
+    Store.photos(state.current.id).then(renderPhotos).catch(function (err) {
+      renderPhotos([]);
+      if (err.message) toast("Фото не загрузились: " + err.message, true);
+    });
+
+    if (state.isNew && !readOnly) el.fTitle.focus();
+  }
+
+  // Переключает редактор между режимом просмотра и правки.
+  function applyReadOnly(readOnly) {
+    var fields = {
+      date: el.fDate,
+      topic: el.fTopic,
+      title: el.fTitle,
+      body: el.fNote
+    };
+    Object.keys(fields).forEach(function (key) {
+      var field = fields[key];
+      if (!field) return;
+      field.readOnly = readOnly;
+      field.disabled = readOnly && field.tagName === "INPUT" && field.type === "date";
+      field.classList.toggle("ro", readOnly);
+
+      var wrapper = field.closest(".field");
+      if (wrapper) {
+        if (readOnly) {
+          // В режиме просмотра скрыть пустые поля — гость не должен видеть
+          // пустые «Тема», «Раздел», «Текст конспекта».
+          wrapper.style.display = !field.value.trim() ? "none" : "";
+        } else {
+          // В режиме редактирования все поля должны быть видны.
+          wrapper.style.display = "";
+        }
+      }
+    });
+
+    var hideWhenReadOnly = ["btnSave", "btnDelete", "btnCamera", "btnGallery", "btnPresent"];
+    hideWhenReadOnly.forEach(function (id) {
+      var node = document.getElementById(id);
+      if (node) node.style.display = readOnly ? "none" : "";
+    });
+
+    document.getElementById("btnSaveAll").style.display = "none";
+
+    var lockHint = document.getElementById("readOnlyHint");
+    if (lockHint) lockHint.style.display = readOnly ? "" : "none";
+  }
+
+  function collect() {
+    return {
+      id: state.current.id,
+      date: el.fDate.value || todayISO(),
+      topic: el.fTopic.value.trim(),
+      title: el.fTitle.value.trim(),
+      body: el.fNote.value
+    };
+  }
+
+  function reload() {
+    return Store.list().then(function (notes) {
+      state.notes = notes || [];
+      fillTopicFilter();
+      render();
+    });
+  }
+
+  function saveNote() {
+    var note = collect();
+    // Тема, раздел и название необязательны. Сохранить можно, если есть
+    // текст конспекта или хотя бы одно фото. Пустой записи без текста и
+    // фото сохранять нельзя.
+    if (!note.body.trim() && !state.photos.length) {
+      toast("Добавьте текст или фото", true);
+      return Promise.resolve(false);
+    }
+
+    var btn = document.getElementById("btnSave");
+    setBusy(btn, true, "Сохранение");
+
+    // Для новой записи id не передаём: иначе сервер попытается сделать
+    // UPDATE по ещё не существующей строке и вернёт ошибку.
+    var payload = state.isNew ? Object.assign({}, note, { id: null }) : note;
+
+    // Пустая запись (без темы, названия, раздела, фото) не показывается в списке,
+    // но её можно сохранить — она просто не отобразится никому.
+    return Store.save(payload).then(function (saved) {
+      state.current = Object.assign({}, state.current, saved);
+      state.isNew = false;
+      el.editorTitle.textContent = note.title || "Запись";
+      toast("Сохранено");
+      return reload().then(function () { return true; });
+    }).catch(function (err) {
+      toast("Ошибка сохранения: " + err.message, true);
+      return false;
+    }).finally(function () {
+      setBusy(btn, false);
+    });
+  }
+
+  // Гарантирует, что запись существует в базе.
+  // Нужно перед загрузкой фото: у photos есть внешний ключ на notes,
+  // поэтому файл нельзя привязать к ещё не созданной записи.
+  function ensureSaved() {
+    if (!state.isNew && state.current && state.current.id) {
+      return Promise.resolve(state.current);
+    }
+
+    var note = collect();
+    if (!note.title && !note.body.trim()) note.title = "Без темы";
+
+    // Новая запись: id не передаём, чтобы сервер сделал INSERT,
+    // а не UPDATE по несуществующей строке.
+    var payload = Object.assign({}, note, { id: null });
+
+    return Store.save(payload).then(function (saved) {
+      state.current = Object.assign({}, state.current, saved);
+      state.isNew = false;
+      el.editorTitle.textContent = state.current.title || "Запись";
+      return state.current;
+    });
+  }
+
+  function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []).filter(function (f) {
+      return /^image\//i.test(f.type);
+    });
+    if (!files.length) return;
+
+    var btn = document.getElementById("btnGallery");
+    setBusy(btn, true, "Обработка");
+
+    ensureSaved().then(function (note) {
+      return Store.addPhotos(note.id, files);
+    }).then(function (added) {
+      return Store.photos(state.current.id).then(function (photos) {
+        renderPhotos(photos);
+        if (added) {
+          toast("Добавлено фото: " + added + ". Не забудьте сохранить запись.");
+        }
+      });
+    }).catch(function (err) {
+      toast("Ошибка добавления: " + err.message, true);
+    }).finally(function () {
+      setBusy(btn, false);
+    });
+  }
+
+  function deleteCurrent() {
+    if (state.isNew) { showList(); return; }
+    if (!confirm("Удалить запись и все её фото?")) return;
+
+    Store.remove(state.current.id).then(function () {
+      toast("Удалено");
+      showList();
+      return reload();
+    }).catch(function (err) {
+      toast("Ошибка удаления: " + err.message, true);
+    });
+  }
+
+  // ------------------------------------------------- скачивание в галерею
+
+  var saveQueue = { list: [], index: 0, note: null, blob: null, mode: "single", albumFiles: null };
+
+  function shareSupported() {
+    return !!(navigator.canShare && navigator.share && window.File);
+  }
+
+  // Определение платформы. От неё зависит, как файл попадёт в галерею:
+  //   iOS (Safari) — прямое скачивание не работает, нужен share() →
+  //                  в меню «Сохранить изображение» файл уходит в «Фото».
+  //   Android (Chrome) — <a download> кладёт файл в «Загрузки», и галерея
+  //                  его показывает. Меню «Поделиться» тоже работает.
+  //   ПК — обычное скачивание в папку загрузок.
+  var UA = navigator.userAgent || "";
+  var PLATFORM = (function () {
+    var iPadOS = /Macintosh/.test(UA) && navigator.maxTouchPoints > 1;
+    if (/iPad|iPhone|iPod/.test(UA) || iPadOS) return "ios";
+    if (/Android/i.test(UA)) return "android";
+    return "desktop";
+  })();
+
+  function canShareFiles() {
+    if (!shareSupported()) return false;
+    try {
+      var probe = new File([new Blob(["x"])], "a.jpg", { type: "image/jpeg" });
+      return navigator.canShare({ files: [probe] });
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Настраивает подписи и видимость кнопок под текущую платформу.
+  function configureSaveButtons(albumCount) {
+    var dl = document.getElementById("saveDownload");
+    var sh = document.getElementById("saveOne");
+    var album = typeof albumCount === "number" && albumCount > 0;
+
+    if (PLATFORM === "ios") {
+      // На iPhone основное — «Поделиться», иначе файл не попадёт в «Фото».
+      dl.textContent = album ? "⬇ В файлы (" + albumCount + ")" : "⬇ В файлы";
+      dl.className = "btn grow";
+      sh.textContent = album ? "📤 Сохранить в Фото (" + albumCount + ")" : "📤 Сохранить в Фото";
+      sh.className = "btn primary grow";
+      dl.style.display = "";
+      sh.style.display = "";
+      return;
+    }
+
+    // Android и ПК: основное — обычное скачивание.
+    dl.textContent = album ? "⬇ Скачать все (" + albumCount + ")" : "⬇ Скачать в галерею";
+    dl.className = "btn primary grow";
+    dl.style.display = "";
+
+    if (canShareFiles()) {
+      sh.textContent = album ? "📤 Поделиться (" + albumCount + ")" : "📤 Поделиться";
+      sh.className = "btn grow";
+      sh.style.display = "";
+    } else {
+      sh.style.display = "none";
+    }
+  }
+
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 20000);
+    return Promise.resolve("downloaded");
+  }
+
+  // Прямое скачивание файла в «Загрузки»/«Файлы».
+  // На Android такой файл сразу виден в галерее.
+  // На iOS Safari <a download> для blob часто игнорируется — там остаётся
+  // только меню «Поделиться» → «Сохранить изображение».
+  function downloadToDevice(blob, filename) {
+    try {
+      return downloadBlob(blob, filename);
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  function saveBlobToGallery(blob, filename) {
+    var file = new File([blob], filename, { type: blob.type || "image/jpeg" });
+    if (shareSupported() && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file] })
+        .then(function () { return "shared"; })
+        .catch(function (err) {
+          if (err && err.name === "AbortError") return "cancelled";
+          return downloadBlob(blob, filename);
+        });
+    }
+    return downloadBlob(blob, filename);
+  }
+
+  function startSaveAll(photos, note) {
+    if (!photos.length) return;
+    saveQueue = {
+      list: photos.slice(), index: 0, note: note || {},
+      blob: null, mode: "single", albumFiles: null
+    };
+
+    document.getElementById("saveSkip").style.display = "";
+    configureSaveButtons(0);
+
+    // Несколько фото и браузер умеет делиться файлами — отправляем альбомом.
+    if (photos.length > 1 && canShareFiles()) {
+      startAlbumSave();
+      return;
+    }
+
+    el.saveTitle.textContent = photos.length > 1 ? "Все фото в галерею" : "Фото в галерею";
+    openSaveStep();
+  }
+
+  // Загружает все фото записи и собирает их в набор File для одного share().
+  function loadAllForAlbum() {
+    var files = [];
+    var chain = Promise.resolve();
+
+    saveQueue.list.forEach(function (photo, i) {
+      chain = chain.then(function () {
+        return Store.blob(photo).then(function (blob) {
+          files.push(new File([blob], safeName(saveQueue.note, i), {
+            type: blob.type || "image/jpeg"
+          }));
+        }).catch(function () {
+          // Одно битое фото не должно срывать выгрузку остальных.
+        }).then(function () {
+          el.saveCounter.textContent = (i + 1) + " из " + saveQueue.list.length;
+          el.saveBar.style.width = ((i + 1) / saveQueue.list.length * 100) + "%";
+        });
+      });
+    });
+
+    return chain.then(function () { return files; });
+  }
+
+  function startAlbumSave() {
+    saveQueue.mode = "album";
+    el.saveTitle.textContent = "Все фото альбомом";
+    el.savePreview.src = "";
+    el.saveCounter.textContent = "0 из " + saveQueue.list.length;
+    el.saveBar.style.width = "0%";
+    el.saveHint.textContent = "Загружаю фото…";
+    el.saveModal.classList.add("open");
+
+    var btn = document.getElementById("saveOne");
+    btn.disabled = true;
+    btn.textContent = "Готовлю…";
+    document.getElementById("saveSkip").style.display = "none";
+    configureSaveButtons(saveQueue.list.length);
+
+    loadAllForAlbum().then(function (files) {
+      if (!files.length) {
+        toast("Не удалось загрузить фото", true);
+        closeSaveModal(false);
+        return;
+      }
+      saveQueue.albumFiles = files;
+      el.saveHint.textContent =
+        "«Скачать всем» — по очереди в «Загрузки». «Поделиться» — одно меню с альбомом.";
+      btn.disabled = false;
+      btn.textContent = "📤 Поделиться всеми (" + files.length + ")";
+    }).catch(function (err) {
+      toast("Ошибка: " + err.message, true);
+      closeSaveModal(false);
+    });
+  }
+
+  // Отправка всех фото одним меню «Поделиться».
+  // Вызывается из обработчика клика, чтобы браузер видел действие пользователя.
+  function shareAlbum() {
+    var files = saveQueue.albumFiles || [];
+    if (!files.length) return;
+
+    if (!(navigator.canShare && navigator.canShare({ files: files }))) {
+      toast("Браузер не умеет отправлять несколько фото сразу", true);
+      return;
+    }
+
+    var btn = document.getElementById("saveOne");
+    setBusy(btn, true, "Открываю");
+    navigator.share({ files: files }).then(function () {
+      setBusy(btn, false);
+      closeSaveModal(true);
+    }).catch(function (err) {
+      setBusy(btn, false);
+      if (err && err.name === "AbortError") { closeSaveModal(false); return; }
+      toast("Не удалось поделиться: " + err.message, true);
+    });
+  }
+
+  // Скачивает все фото очереди по одному в «Загрузки».
+  // На Android Chrome браузер может спросить разрешение на несколько файлов.
+  function downloadAlbum() {
+    var total = saveQueue.list.length;
+    if (!total) return;
+
+    var dlBtn = document.getElementById("saveDownload");
+    setBusy(dlBtn, true, "Скачиваю");
+
+    var chain = Promise.resolve();
+    var done = 0;
+
+    saveQueue.list.forEach(function (photo, i) {
+      chain = chain.then(function () {
+        return Store.blob(photo).then(function (blob) {
+          return downloadToDevice(blob, safeName(saveQueue.note, i));
+        }).catch(function () {
+          // Одно битое фото не должно срывать остальные.
+        }).then(function () {
+          done += 1;
+          el.saveCounter.textContent = done + " из " + total;
+          el.saveBar.style.width = (done / total * 100) + "%";
+        });
+      });
+    });
+
+    chain.then(function () {
+      setBusy(dlBtn, false);
+      closeSaveModal(true);
+    });
+  }
+
+  function openSaveStep() {
+    var photo = saveQueue.list[saveQueue.index];
+    if (!photo) { closeSaveModal(true); return; }
+
+    var dlBtn = document.getElementById("saveDownload");
+    var shBtn = document.getElementById("saveOne");
+    dlBtn.disabled = true;
+    shBtn.disabled = true;
+
+    Store.blob(photo).then(function (blob) {
+      saveQueue.blob = blob;
+      var url = URL.createObjectURL(blob);
+      if (el.savePreview.dataset.url) URL.revokeObjectURL(el.savePreview.dataset.url);
+      el.savePreview.dataset.url = url;
+      el.savePreview.src = url;
+
+      configureSaveButtons(0);
+      dlBtn.disabled = false;
+      shBtn.disabled = false;
+
+      el.saveCounter.textContent = (saveQueue.index + 1) + " из " + saveQueue.list.length;
+      el.saveBar.style.width = (saveQueue.index / saveQueue.list.length * 100) + "%";
+      el.saveModal.classList.add("open");
+
+      el.saveHint.textContent = PLATFORM === "ios"
+        ? "Нажмите «Сохранить в Фото» — в меню выберите «Сохранить изображение», и снимок появится в «Фото»."
+        : (canShareFiles()
+            ? "«Скачать в галерею» — файл в «Загрузки» (галерея его увидит). «Поделиться» — меню телефона."
+            : "Файл будет скачан в «Загрузки».");
+    }).catch(function (err) {
+      toast("Не удалось открыть фото: " + err.message, true);
+      el.saveModal.classList.remove("open");
+      dlBtn.disabled = false;
+      shBtn.disabled = false;
+    });
+  }
+
+  function closeSaveModal(done) {
+    el.saveModal.classList.remove("open");
+    if (el.savePreview.dataset.url) {
+      URL.revokeObjectURL(el.savePreview.dataset.url);
+      delete el.savePreview.dataset.url;
+    }
+
+    var btn = document.getElementById("saveOne");
+    btn.disabled = false;
+    document.getElementById("saveSkip").style.display = "";
+    document.getElementById("saveDownload").disabled = false;
+    configureSaveButtons(0);
+
+    if (done) {
+      toast("Готово: фото " + saveQueue.list.length);
+      saveQueue = {
+        list: [], index: 0, note: null,
+        blob: null, mode: "single", albumFiles: null
+      };
+    }
+  }
+
+  function advanceSaveQueue() {
+    saveQueue.index += 1;
+    saveQueue.blob = null;
+    if (saveQueue.index >= saveQueue.list.length) {
+      el.saveBar.style.width = "100%";
+      closeSaveModal(true);
+      return;
+    }
+    openSaveStep();
+  }
+
+  // ---------------------------------------------------------------- события
+
+  function bind(id, event, handler) {
+    var node = document.getElementById(id);
+    if (node) node.addEventListener(event, handler);
+  }
+
+  bind("btnNew", "click", function () { openEditor(null); });
+  bind("btnLogin", "click", function () { login().then(function (ok) { if (ok) reload(); }); });
+  bind("btnLogout", "click", logout);
+  bind("btnBack", "click", showList);
+  bind("btnSave", "click", saveNote);
+  bind("btnDelete", "click", deleteCurrent);
+  bind("btnCamera", "click", function () { document.getElementById("fileCamera").click(); });
+  bind("btnGallery", "click", function () { document.getElementById("fileGallery").click(); });
+  bind("btnSaveAll", "click", function () {
+    if (state.photos.length) startSaveAll(state.photos, state.current || {});
+  });
+
+  bind("fileCamera", "change", function (e) { addFiles(e.target.files); e.target.value = ""; });
+  bind("fileGallery", "change", function (e) { addFiles(e.target.files); e.target.value = ""; });
+
+  // Главная кнопка. На iOS это share (иначе файл не попадёт в «Фото»),
+  // на Android и ПК — обычное скачивание.
+  bind("saveOne", "click", function () {
+    var btn = this;
+
+    if (saveQueue.mode === "album") {
+      if (PLATFORM !== "ios") { downloadAlbum(); return; }
+      shareAlbum();
+      return;
+    }
+
+    if (!saveQueue.blob) return;
+    setBusy(btn, true, "Сохраняю");
+    var name = safeName(saveQueue.note, saveQueue.index);
+
+    saveBlobToGallery(saveQueue.blob, name).then(function (result) {
+      setBusy(btn, false);
+      if (result === "cancelled") return;
+      advanceSaveQueue();
+    }).catch(function (err) {
+      setBusy(btn, false);
+      toast("Не удалось: " + err.message, true);
+    });
+  });
+
+  // Вторая кнопка: на iOS — «в файлы», на Android — «поделиться».
+  bind("saveDownload", "click", function () {
+    var btn = this;
+
+    if (saveQueue.mode === "album") {
+      if (PLATFORM === "ios") { downloadAlbum(); return; }
+      shareAlbum();
+      return;
+    }
+
+    if (!saveQueue.blob) return;
+    var name = safeName(saveQueue.note, saveQueue.index);
+
+    if (PLATFORM === "ios") {
+      setBusy(btn, true, "Скачиваю");
+      downloadToDevice(saveQueue.blob, name).then(function () {
+        setBusy(btn, false);
+        toast("Файл в «Загрузках» — сохраните через «Поделиться», чтобы попасть в «Фото»", false);
+        advanceSaveQueue();
+      }).catch(function (err) {
+        setBusy(btn, false);
+        toast("Не удалось: " + err.message, true);
+      });
+      return;
+    }
+
+    // Android/ПК: вторая кнопка — меню «Поделиться».
+    setBusy(btn, true, "Открываю");
+    saveBlobToGallery(saveQueue.blob, name).then(function (result) {
+      setBusy(btn, false);
+      if (result === "cancelled") return;
+      advanceSaveQueue();
+    }).catch(function (err) {
+      setBusy(btn, false);
+      toast("Не удалось: " + err.message, true);
+    });
+  });
+
+  bind("saveSkip", "click", advanceSaveQueue);
+  bind("saveClose", "click", function () { closeSaveModal(false); });
+  // ---- презентация: кнопки и клавиатура
+  bind("btnPresent", "click", function () { openPresenter(0); });
+  bind("presClose", "click", closePresenter);
+  
+  // Кнопки стрелок удалены — листание через свайпы, точки и клавиатуру
+  var prevEl = document.getElementById("presPrev");
+  var nextEl = document.getElementById("presNext");
+  if (prevEl) prevEl.addEventListener("click", function(e) { e.stopPropagation(); presPrev(); });
+  if (nextEl) nextEl.addEventListener("click", function(e) { e.stopPropagation(); presNext(); });
+
+  bind("presPlay", "click", presToggleAutoplay);
+  bind("presFull", "click", toggleFullscreen);
+  
+  // Клик по сцене закрывает только если кликнули по пустому месту (по сцене), а не по фото
+  document.getElementById("presStage").addEventListener("click", function(e) {
+    if (e.target === this) closePresenter();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!presEl("presenter").classList.contains("open")) return;
+    
+    if (e.key === "Escape") { closePresenter(); return; }
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+      e.preventDefault();
+      presNext();
+      return;
+    }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      presPrev();
+      return;
+    }
+    if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") {
+      toggleFullscreen();
+    }
+  });
+
+  el.search.addEventListener("input", render);
+
+  if (el.fTopicFilter) el.fTopicFilter.addEventListener("change", render);
+  if (el.fPeriodFilter) el.fPeriodFilter.addEventListener("change", render);
+
+  bind("btnResetFilters", "click", function () {
+    el.search.value = "";
+    if (el.fTopicFilter) el.fTopicFilter.value = "";
+    if (el.fPeriodFilter) el.fPeriodFilter.value = "";
+    render();
+  });
+
+  // ------------------------------------------------------------- статистика посещаемости
+
+  function renderStatsList(container, items) {
+    if (!container) return;
+    container.innerHTML = "";
+    if (!items || !items.length) {
+      container.textContent = "Нет данных";
+      container.style.color = "var(--muted)";
+      container.style.fontSize = "13px";
+      return;
+    }
+    items.forEach(function (it) {
+      var row = document.createElement("div");
+      row.style.padding = "6px 8px";
+      row.style.borderBottom = "1px solid var(--line)";
+      row.style.fontSize = "13px";
+      row.textContent = it;
+      container.appendChild(row);
+    });
+  }
+
+  function parseUA(ua) {
+    ua = String(ua || "");
+    if (!ua) return "Неизвестно";
+    var device = /iPhone|iPad|iPod/i.test(ua) ? "iOS"
+      : /Android/i.test(ua) ? "Android"
+      : /Windows/i.test(ua) ? "Windows"
+      : /Macintosh|Mac OS X/i.test(ua) ? "macOS"
+      : /Linux/i.test(ua) ? "Linux"
+      : "Устройство";
+    var browser = "Браузер";
+    if (/Edg\//i.test(ua)) browser = "Edge";
+    else if (/OPR\//i.test(ua) || /Opera/i.test(ua)) browser = "Opera";
+    else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua) && !/OPR\//i.test(ua)) browser = "Chrome";
+    else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = "Safari";
+    else if (/Firefox\//i.test(ua)) browser = "Firefox";
+    return device + " · " + browser;
+  }
+
+  function formatVisitTime(iso) {
+    if (!iso) return "";
+    try {
+      var d = new Date(iso);
+      return d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return String(iso).replace("T", " ").slice(0, 16); }
+  }
+
+  function renderRecentVisits(container, rows) {
+    if (!container) return;
+    container.innerHTML = "";
+    if (!rows || !rows.length) {
+      container.textContent = "Нет данных";
+      container.style.color = "var(--muted)";
+      container.style.fontSize = "13px";
+      return;
+    }
+
+    rows.slice(0, 80).forEach(function (row) {
+      var item = document.createElement("div");
+      item.style.padding = "8px 10px";
+      item.style.borderBottom = "1px solid var(--line)";
+      item.style.display = "flex";
+      item.style.flexDirection = "column";
+      item.style.gap = "2px";
+
+      var title = document.createElement("div");
+      title.style.fontSize = "13.5px";
+      title.style.fontWeight = "600";
+      title.style.color = "var(--ink)";
+      title.textContent = formatVisitTime(row.created_at);
+
+      var meta = document.createElement("div");
+      meta.style.fontSize = "12.5px";
+      meta.style.color = "var(--muted)";
+      var parts = [];
+      parts.push(parseUA(row.user_agent));
+      if (row.screen) parts.push(row.screen);
+      if (row.language) parts.push(row.language);
+      if (row.path) parts.push(row.path);
+      meta.textContent = parts.join(" · ");
+
+      var session = document.createElement("div");
+      session.style.fontSize = "11.5px";
+      session.style.color = "var(--muted)";
+      session.style.opacity = "0.85";
+      session.textContent = row.session_id ? ("Сессия: " + String(row.session_id).slice(0, 8) + "…") : "Сессия: —";
+
+      item.appendChild(title);
+      item.appendChild(meta);
+      item.appendChild(session);
+      container.appendChild(item);
+    });
+  }
+
+  function loadStats() {
+    if (!el.statsLoad) return;
+    var since = el.statsSince ? el.statsSince.value : "";
+    setBusy(document.getElementById("statsLoad"), true, "Загрузка");
+    adminCall("pageViews", since ? { since: since } : {}).then(function (data) {
+      if (el.statsTotal) el.statsTotal.textContent = (data && (data.total != null ? data.total : 0)) || 0;
+      if (el.statsAllViews) el.statsAllViews.textContent = (data && (data.allViews != null ? data.allViews : (data.recent ? data.recent.length : 0))) || 0;
+
+      var today = new Date().toISOString().slice(0, 10);
+      var todayCount = data && data.byDate ? (data.byDate[today] || 0) : 0;
+      if (el.statsToday) el.statsToday.textContent = todayCount;
+
+      if (el.statsRecent) renderRecentVisits(el.statsRecent, data && data.recent ? data.recent : []);
+
+      if (el.statsByPath && data && data.byPath) {
+        var rows = Object.entries(data.byPath)
+          .sort(function (a, b) { return b[1] - a[1]; })
+          .map(function (e) { return e[0] + " — " + e[1] + " визит" + (e[1] > 1 ? "ов" : ""); });
+        renderStatsList(el.statsByPath, rows);
+      }
+      if (el.statsByDate && data && data.byDate) {
+        var rows = Object.entries(data.byDate)
+          .sort(function (a, b) { return b[0].localeCompare(a[0]); })
+          .map(function (e) { return e[0] + " — " + e[1] + " визит" + (e[1] > 1 ? "ов" : ""); });
+        renderStatsList(el.statsByDate, rows);
+      }
+    }).catch(function (err) {
+      toast("Не удалось загрузить статистику: " + (err.message || ""), true);
+    }).finally(function () {
+      setBusy(document.getElementById("statsLoad"), false);
+    });
+  }
+
+  bind("btnStats", "click", function () {
+    loadStats();
+    el.statsModal.classList.add("open");
+  });
+  bind("statsLoad", "click", loadStats);
+  bind("statsCancel", "click", function () { el.statsModal.classList.remove("open"); });
+  bind("statsClose", "click", function () { el.statsModal.classList.remove("open"); });
+
+
+  // --------------------------------------------------------------- запуск
+
+  el.modeLabel.textContent = REMOTE ? "общий доступ · смотреть всем" : "локально на устройстве";
+
+  trackPageView();
+
+  restoreFilters();
+  syncAuthUI();
+
+  if (!REMOTE) {
+    openDB().then(function (db) {
+      state.db = db;
+      return reload();
+    }).catch(function (err) {
+      el.cards.innerHTML = "";
+      var box = document.createElement("div");
+      box.className = "empty";
+      box.innerHTML = "<div class='big'>⚠️</div><div>Хранилище недоступно</div>" +
+        "<div style='margin-top:8px;font-size:13px'>" + (err.message || "") + "</div>" +
+        "<div style='margin-top:10px;font-size:13px'>Откройте через локальный сервер (node serve.js).</div>";
+      el.cards.appendChild(box);
+    });
+  } else {
+    el.status.textContent = "Загрузка…";
+    reload().then(function () {
+      el.status.textContent = "";
+    }).catch(function (err) {
+      el.status.textContent = "";
+      el.cards.innerHTML = "";
+      var box = document.createElement("div");
+      box.className = "empty";
+      box.innerHTML = "<div class='big'>⚠️</div><div>Не удалось загрузить конспекты</div>" +
+        "<div style='margin-top:8px;font-size:13px'>" + (err.message || "") + "</div>" +
+        "<div style='margin-top:10px;font-size:13px'>Проверьте config.js и интернет.</div>";
+      el.cards.appendChild(box);
+    });
+  }
+
+  if (!shareSupported()) {
+    el.photoHint.textContent = "Браузер не умеет делиться файлами: фото будут скачиваться в «Загрузки».";
+  }
+})();
+</script>
+</body>
+</html>
