@@ -640,6 +640,9 @@
       <button class="btn ghost" id="btnResetFilters" type="button">Сбросить</button>
     </div>
     <div id="cards" class="grid"></div>
+    <div style="text-align: center; margin: 28px 0 16px; font-size: 13px; color: var(--muted); opacity: 0.75; letter-spacing: 0.02em;">
+      🔒 Без VPN не работает
+    </div>
     <div class="status" id="status"></div>
   </section>
 
@@ -733,16 +736,16 @@
 </div>
 
 <div class="modal" id="pwModal">
-  <div class="panel" style="max-width:440px">
+  <div class="panel" style="max-width:420px">
     <div class="panel-head">
-      <h3>Вход для добавления конспектов</h3>
+      <h3>Пароль для редактирования</h3>
       <button class="btn icon ghost" id="pwCancel">✕</button>
     </div>
     <div class="panel-body">
       <div class="field" style="margin:0">
-        <label for="pwInput">Токен GitHub (ghp_...)</label>
-        <input id="pwInput" type="password" placeholder="ghp_..." autocomplete="current-password" />
-        <div class="hint">Введите ваш токен GitHub. Он сохраняется только в вашем браузере и позволяет публиковать конспекты прямо с телефона без VPN.</div>
+        <label for="pwInput">Пароль</label>
+        <input id="pwInput" type="password" placeholder="Введите пароль" autocomplete="current-password" />
+        <div class="hint">Смотреть конспекты может любой. Пароль нужен только для изменений.</div>
       </div>
     </div>
     <div class="panel-foot">
@@ -1018,27 +1021,41 @@
   }
 
   function login() {
-    return withPassword().then(function (token) {
-      token = String(token || "").trim();
-      return fetch("https://api.github.com/user", {
-        headers: {
-          "Authorization": "token " + token,
-          "Accept": "application/vnd.github.v3+json"
-        }
-      }).then(function (res) {
-        if (!res.ok) throw new Error("Неверный токен GitHub");
-        return res.json();
-      }).then(function (user) {
-        storePassword(token);
+    return withPassword().then(function (password) {
+      // Пароль проверяется на сервере действием check.
+      // 200 — верный пароль, 401 — неверный.
+      return fetchJson(API.fn(), {
+        method: "POST",
+        headers: anonHeaders({
+          "Content-Type": "application/json",
+          "x-admin-password": password
+        }),
+        body: JSON.stringify({ action: "check" })
+      }).then(function (json) {
+        if (!json || !json.ok) throw new Error("Неверный пароль");
+        storePassword(password);
         syncAuthUI();
-        toast("Вход выполнен (" + (user.login || "GitHub") + ")");
+        toast("Вход выполнен");
         return true;
       }).catch(function (err) {
-        clearPassword();
-        syncAuthUI();
-        toast("Ошибка входа: " + err.message, true);
-        return false;
+        if (err.status === 401) {
+          clearPassword();
+          syncAuthUI();
+          toast("Неверный пароль", true);
+          return false;
+        }
+        throw err;
       });
+    }).catch(function (err) {
+      // Локальный режим: проверять негде, просто входим.
+      if (!REMOTE) {
+        storePassword(pw.value || "local");
+        syncAuthUI();
+        toast("Вход выполнен");
+        return true;
+      }
+      toast("Не удалось войти: " + err.message, true);
+      return false;
     });
   }
 
@@ -1311,76 +1328,16 @@
     });
   }
 
-  // -------------------------------------------------------- GitHub API Хранилище (БЕЗ ВПН)
-
-  var GH = {
-    repo: (CONFIG.GITHUB_REPO || "Telebrig/Kospektiki"),
-    branch: (CONFIG.GITHUB_BRANCH || "main"),
-
-    api: function (path) {
-      return "https://api.github.com/repos/" + GH.repo + "/contents/" + path;
-    },
-
-    headers: function (token) {
-      return {
-        "Authorization": "token " + token,
-        "Accept": "application/vnd.github.v3+json",
-        "Content-Type": "application/json"
-      };
-    },
-
-    getFileSha: function (path, token) {
-      return fetch(GH.api(path) + "?ref=" + GH.branch, {
-        headers: GH.headers(token)
-      }).then(function (res) {
-        if (res.status === 404) return null;
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json().then(function (j) { return j.sha; });
-      });
-    },
-
-    putFile: function (path, base64Content, message, token) {
-      return GH.getFileSha(path, token).then(function (sha) {
-        var body = {
-          message: message || "Update " + path,
-          content: base64Content,
-          branch: GH.branch
-        };
-        if (sha) body.sha = sha;
-
-        return fetch(GH.api(path), {
-          method: "PUT",
-          headers: GH.headers(token),
-          body: JSON.stringify(body)
-        }).then(function (res) {
-          if (!res.ok) {
-            return res.text().then(function (t) { throw new Error("GitHub error: " + t.slice(0, 150)); });
-          }
-          return res.json();
-        });
-      });
-    }
-  };
-
-  var GitHubStore = {
+  var RemoteStore = {
     remote: true,
-    _cache: null,
-
-    loadData: function () {
-      if (GitHubStore._cache) return Promise.resolve(GitHubStore._cache);
-      return fetch("data.json?t=" + Date.now()).then(function (res) {
-        if (!res.ok) throw new Error("Не удалось загрузить data.json");
-        return res.json();
-      }).then(function (data) {
-        GitHubStore._cache = data;
-        return data;
-      });
-    },
 
     list: function () {
-      return GitHubStore.loadData().then(function (data) {
-        var notes = (data && data.notes) || [];
-        var photos = (data && data.photos) || [];
+      return Promise.all([
+        fetchJson(API.rest("notes?select=*&order=date.desc,created_at.desc"), { headers: anonHeaders() }),
+        fetchJson(API.rest("photos?select=*&order=created_at.asc"), { headers: anonHeaders() })
+      ]).then(function (res) {
+        var notes = res[0] || [];
+        var photos = res[1] || [];
         var map = {};
         photos.forEach(function (p) {
           if (!map[p.note_id]) map[p.note_id] = [];
@@ -1395,151 +1352,72 @@
       });
     },
 
-    photos: function (noteId) {
-      return GitHubStore.loadData().then(function (data) {
-        var photos = (data && data.photos) || [];
-        return photos.filter(function (p) { return p.note_id === noteId; });
+    save: function (note) {
+      return adminCall("save", {
+        note: {
+          id: note.id || null,
+          date: isoDate(note.date),
+          topic: note.topic || "",
+          title: note.title || "",
+          body: note.body || ""
+        }
+      }).then(function (row) {
+        row.date = isoDate(row.date);
+        return row;
       });
     },
 
+    remove: function (id) { return adminCall("delete", { id: id }); },
+
+    addPhotos: function (noteId, files) {
+      var added = 0;
+      var chain = Promise.resolve();
+      files.forEach(function (file) {
+        chain = chain.then(function () {
+          return compress(file).then(function (res) {
+            return makeThumb(res.blob).then(function (thumbBlob) {
+              return Promise.all([blobToDataUrl(res.blob), blobToDataUrl(thumbBlob)]).then(function (urls) {
+                return adminCall("photoUpload", {
+                  noteId: noteId,
+                  photoId: uid(),
+                  full: urls[0],
+                  thumb: urls[1],
+                  width: res.width,
+                  height: res.height,
+                  size: res.blob.size
+                });
+              });
+            });
+          }).then(function () { added += 1; });
+        });
+      });
+      return chain.then(function () { return added; });
+    },
+
+    removePhoto: function (photo) { return adminCall("photoDelete", { id: photo.id }); },
+
+    photos: function (noteId) {
+      return fetchJson(API.rest("photos?select=*&note_id=eq." + encodeURIComponent(noteId) + "&order=created_at.asc"), { headers: anonHeaders() });
+    },
+
     src: function (photo, preferThumb) {
-      if (preferThumb && photo.thumb_path) return photo.thumb_path;
-      if (preferThumb && photo.path) {
-        var p = photo.path.replace("photos/", "thumbs/");
-        return p;
-      }
-      return photo.path || photo.local_path || "";
+      var path = preferThumb ? (photo.thumb_path || photo.path) : photo.path;
+      return path ? API.storage(path) : "";
     },
 
     blob: function (photo) {
-      var src = GitHubStore.src(photo);
-      if (!src) return Promise.reject(new Error("Файл не найден"));
+      var src = RemoteStore.src(photo, false);
+      if (!src) return Promise.reject(new Error("Нет файла"));
       return fetch(src).then(function (res) {
         if (!res.ok) throw new Error("Не удалось скачать фото: HTTP " + res.status);
         return res.blob();
       });
     },
 
-    save: function (note) {
-      return withPassword().then(function (token) {
-        return GitHubStore.loadData().then(function (data) {
-          data = data || { notes: [], photos: [] };
-          data.notes = data.notes || [];
-          data.photos = data.photos || [];
-
-          var noteId = note.id || uid();
-          var existingIdx = -1;
-          for (var i = 0; i < data.notes.length; i++) {
-            if (data.notes[i].id === noteId) { existingIdx = i; break; }
-          }
-
-          var row = {
-            id: noteId,
-            date: isoDate(note.date),
-            topic: note.topic || "",
-            title: note.title || "",
-            body: note.body || "",
-            created_at: (existingIdx >= 0 ? data.notes[existingIdx].created_at : new Date().toISOString()),
-            updated_at: new Date().toISOString()
-          };
-
-          if (existingIdx >= 0) data.notes[existingIdx] = row;
-          else data.notes.unshift(row);
-
-          var jsonStr = JSON.stringify(data, null, 2);
-          var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-
-          return GH.putFile("data.json", b64, "Обновление конспекта: " + (row.title || row.topic || "запись"), token).then(function () {
-            GitHubStore._cache = data;
-            return row;
-          });
-        });
-      });
-    },
-
-    remove: function (id) {
-      return withPassword().then(function (token) {
-        return GitHubStore.loadData().then(function (data) {
-          data = data || { notes: [], photos: [] };
-          data.notes = (data.notes || []).filter(function (n) { return n.id !== id; });
-          data.photos = (data.photos || []).filter(function (p) { return p.note_id !== id; });
-
-          var jsonStr = JSON.stringify(data, null, 2);
-          var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-
-          return GH.putFile("data.json", b64, "Удаление конспекта " + id, token).then(function () {
-            GitHubStore._cache = data;
-            return true;
-          });
-        });
-      });
-    },
-
-    addPhotos: function (noteId, files) {
-      return withPassword().then(function (token) {
-        return GitHubStore.loadData().then(function (data) {
-          data = data || { notes: [], photos: [] };
-          data.photos = data.photos || [];
-
-          var added = 0;
-          var chain = Promise.resolve();
-
-          files.forEach(function (file) {
-            chain = chain.then(function () {
-              return compress(file).then(function (res) {
-                return blobToDataUrl(res.blob).then(function (dUrl) {
-                  var photoId = uid();
-                  var base64 = dUrl.split(",")[1];
-                  var filePath = "photos/" + photoId + ".jpg";
-
-                  return GH.putFile(filePath, base64, "Загрузка фото " + photoId, token).then(function () {
-                    data.photos.push({
-                      id: photoId,
-                      note_id: noteId,
-                      path: filePath,
-                      width: res.width,
-                      height: res.height,
-                      size: res.blob.size
-                    });
-                    added += 1;
-                  });
-                });
-              });
-            });
-          });
-          
-          return chain.then(function () {
-            var jsonStr = JSON.stringify(data, null, 2);
-            var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-            return GH.putFile("data.json", b64, "Добавление " + added + " фото к " + noteId, token).then(function () {
-              GitHubStore._cache = data;
-              return added;
-            });
-          });
-        });
-      });
-    },
-
-    removePhoto: function (photo) {
-      return withPassword().then(function (token) {
-        return GitHubStore.loadData().then(function (data) {
-          data = data || { notes: [], photos: [] };
-          data.photos = (data.photos || []).filter(function (p) { return p.id !== photo.id; });
-
-          var jsonStr = JSON.stringify(data, null, 2);
-          var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-          return GH.putFile("data.json", b64, "Удаление фото " + photo.id, token).then(function () {
-            GitHubStore._cache = data;
-            return true;
-          });
-        });
-      });
-    },
-
-    release: function () {}
+    release: function () { /* для сетевых ссылок освобождать нечего */ }
   };
 
-  var Store = GitHubStore;
+  var Store = REMOTE ? RemoteStore : LocalStore;
 
   // ------------------------------------------------------------- статистика визитов
 
