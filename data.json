@@ -1,15 +1,6 @@
 {
   "notes": [
     {
-      "id": "912e0ed8-ac98-4861-855c-a25a064e1503",
-      "date": "2026-11-08",
-      "topic": "",
-      "title": "Без темы",
-      "body": "",
-      "created_at": "2026-11-08T10:48:45.775Z",
-      "updated_at": "2026-11-08T10:48:45.775Z"
-    },
-    {
       "id": "a296199b-7d52-4095-9aa4-75ac92afe477",
       "date": "2026-11-06",
       "topic": "Цитология",
@@ -75,6 +66,14 @@
       "width": 2400,
       "height": 1800,
       "size": 377243
+    },
+    {
+      "id": "a1c7e39f-d9e1-4ed5-bbea-f9cc21f2d59e",
+      "note_id": "912e0ed8-ac98-4861-855c-a25a064e1503",
+      "path": "photos/a1c7e39f-d9e1-4ed5-bbea-f9cc21f2d59e.jpg",
+      "width": 720,
+      "height": 1560,
+      "size": 88620
     }
   ]
 }
