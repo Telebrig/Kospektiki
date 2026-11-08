@@ -1402,7 +1402,12 @@
       });
     },
 
-    src: function (photo) {
+    src: function (photo, preferThumb) {
+      if (preferThumb && photo.thumb_path) return photo.thumb_path;
+      if (preferThumb && photo.path) {
+        var p = photo.path.replace("photos/", "thumbs/");
+        return p;
+      }
       return photo.path || photo.local_path || "";
     },
 
@@ -1502,7 +1507,7 @@
               });
             });
           });
-
+          
           return chain.then(function () {
             var jsonStr = JSON.stringify(data, null, 2);
             var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
