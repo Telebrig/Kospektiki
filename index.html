@@ -1272,9 +1272,9 @@
     }
   };
 
-  // -------------------------------------------------------- Supabase хранилище (с проксированием)
+  // -------------------------------------------------------- Supabase (через сервер Vercel)
 
-  var PROXY = "/_supabase";
+  var PROXY = "/api/_supabase";
 
   var API = {
     rest: function (path) { return PROXY + "/rest/v1/" + path; },
