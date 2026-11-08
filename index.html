@@ -483,12 +483,32 @@
   .presenter .iconbtn:hover { background: rgba(255,255,255,.24); }
   .presenter .iconbtn.active { background: var(--accent); }
 
-  .presenter .nav { display: none !important; }
-
-  .presenter .nav:hover { background: rgba(255,255,255,.24); }
-  .presenter .nav[disabled] { opacity: .22; cursor: default; }
-  .presenter .nav.prev { left: 10px; }
-  .presenter .nav.next { right: 10px; }
+  .presenter .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58px; height: 84px;
+    border: 0;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, .45);
+    color: #fff;
+    font-size: 38px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background .15s ease, opacity .2s ease;
+  }
+  .presenter .nav:hover { background: rgba(0, 0, 0, .75); }
+  .presenter .nav[disabled] { opacity: .2; cursor: default; }
+  .presenter .nav.prev { left: 16px; }
+  .presenter .nav.next { right: 16px; }
+  
+  @media (max-width: 768px) {
+    .presenter .nav { display: none !important; }
+  }
 
   .presenter .dots {
     display: flex;
@@ -535,12 +555,6 @@
   }
 
   .presenter .hint-toast.show { opacity: 1; }
-
-  @media (max-width: 700px) {
-    .presenter .nav { display: grid; }
-    .presenter .topbar .title { font-size: 13px; }
-    .presenter .iconbtn { width: 40px; height: 40px; flex-basis: 40px; font-size: 16px; }
-  }
 
   @media (max-width: 400px) {
     .presenter .topbar .count { display: none; }
@@ -791,7 +805,9 @@
   </div>
 
   <div class="stage" id="presStage">
+    <button class="nav prev" id="presPrev" aria-label="Предыдущее фото">‹</button>
     <img id="presImg" alt="Фото" draggable="false" />
+    <button class="nav next" id="presNext" aria-label="Следующее фото">›</button>
     <div class="hint-toast" id="presHint"></div>
   </div>
 
@@ -2673,11 +2689,15 @@
   bind("btnPresent", "click", function () { openPresenter(0); });
   bind("presClose", "click", closePresenter);
   
-  // Кнопки стрелок удалены — листание через свайпы, точки и клавиатуру
-  var prevEl = document.getElementById("presPrev");
-  var nextEl = document.getElementById("presNext");
-  if (prevEl) prevEl.addEventListener("click", function(e) { e.stopPropagation(); presPrev(); });
-  if (nextEl) nextEl.addEventListener("click", function(e) { e.stopPropagation(); presNext(); });
+  // Добавляем обработчики стрелок
+  document.getElementById("presPrev").addEventListener("click", function(e) {
+    e.stopPropagation();
+    presPrev();
+  });
+  document.getElementById("presNext").addEventListener("click", function(e) {
+    e.stopPropagation();
+    presNext();
+  });
 
   bind("presPlay", "click", presToggleAutoplay);
   bind("presFull", "click", toggleFullscreen);
